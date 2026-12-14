@@ -1,0 +1,16 @@
+{
+  "name": "dialog-enhanced",
+  "private": true,
+  "version": "0.2.1",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "check:files": "git ls-files --cached --others --exclude-standard -z | node scripts/check-files.js",
+    "build": "node build.js",
+    "test": "npm run build && node --test --test-isolation=none",
+    "preview": "node scripts/preview.js"
+  },
+  "devDependencies": {
+    "playwright": "1.66.0"
+  }
+}

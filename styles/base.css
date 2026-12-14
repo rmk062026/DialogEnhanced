@@ -1,0 +1,29 @@
+:root {
+  color-scheme: dark;
+  --de-bg: #0D1117;
+  --de-nav: #161B22;
+  --de-panel: #1C2128;
+  --de-high: #21262D;
+  --de-line: #30363D;
+  --de-text: #E6EDF3;
+  --de-secondary: #8B949E;
+  --de-radius: 12px;
+  --de-tint: color-mix(in srgb, var(--de-accent) 10%, var(--de-nav));
+  --de-muted: var(--de-secondary);
+}
+html:root, html body, body.mat-app-background, body app-root,
+app-layout, app-layout > .content-padding, app-home, body main {
+  color: var(--de-text) !important;
+  background-color: var(--de-bg) !important;
+}
+body.mat-typography, body .mat-typography { font-size: 1rem }
+body a:where(:link,:visited), body .primary, body .text-blue-500 { color: var(--de-link) }
+body :focus-visible, app-home-card-slider .dot:focus-visible {
+  outline: 2px solid var(--de-link) !important;
+  outline-offset: 2px;
+}
+body :is(mat-card, mat-card-content, mat-card-title, mat-card-header, .text-black, mat-action-list) {
+  color: var(--de-text);
+}
+body :is(.text-gray-600, mat-card .text-gray-600) { color: var(--de-muted) }
+body :is(main, article, mat-card, [role=dialog]).bg-white { background-color: var(--de-panel) }

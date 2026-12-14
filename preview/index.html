@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dialog Enhanced · Local preview</title>
+<style>
+  body { margin: 0; font-family: sans-serif; background: #edf1f8; color: #253247 }
+  nav,article { background: white; padding: 16px }
+  nav,section { display:flex; gap:16px; align-items:center; flex-wrap:wrap }
+  nav { padding-inline:5vw }
+  nav strong { margin-right:auto }
+  main { width:min(90%, 920px); margin: 5vh auto; display:grid; gap:18px }
+  h1,h2 { margin: 0 0 12px; letter-spacing:-.04em }
+  h2 { font-size:1.15em }
+  table { width:100%; text-align:left }
+  .cal-cell-row { display:grid; grid-template-columns: repeat(7,1fr) }
+  .cal-cell { padding: 8px; text-align:center }
+  .cal-day-cell { min-height:48px; border:1px solid #ddd }
+  .cal-today { background: #fff6d3 }
+
+  .mat-app-background { background:white; color:black }
+  .mat-toolbar.mat-primary,.bg-color-primary { background-color:#2196f3; color:white }
+  mat-toolbar, footer { display:flex; align-items:center; justify-content:space-around; padding:14px }
+  footer { position:fixed; bottom:0; inset-inline:0 }
+  footer a { text-decoration:none; padding:10px }
+  .text-blue-300 {color:#93c5fd}
+  .bg-sky-700 {background-color:#0369a1; color:white}
+  mat-card { display:block; color:#000; padding:20px; background:var(--mdc-elevated-card-container-color,white) }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:14px }
+  .grid a { overflow:hidden; text-decoration:none }
+  .grid div { padding:12px }
+  .shortcut-image { display:block; margin:auto }
+  .cal-day-cell .day { color:#000; padding:4px; border-radius:50% }
+  main { padding-bottom:96px }
+</style>
+<body class="mat-app-background mat-typography">
+<app-root><app-layout><div class="content-padding"><app-home>
+<app-header-nav-bar><mat-toolbar class="mat-toolbar mat-primary">Workspace <span>Home</span></mat-toolbar></app-header-nav-bar>
+<nav><strong>Dialog · Preview</strong><a href="#overview" aria-current="page">Overview</a><a href="#schedule">Schedule</a></nav>
+<main id="overview">
+  <div><h1>Weekly overview</h1>14 – 20 December 2026</div>
+  <app-home-card-slider><mat-card><mat-card-title>Planned activities</mat-card-title><mat-card-content><p>Two workshops this week</p></mat-card-content></mat-card></app-home-card-slider>
+  <div class="grid">
+    <a href="#schedule" class="mat-elevation-z4"><div class="bg-color-primary"><svg class="shortcut-image" viewBox="0 0 100 48" width="90" aria-hidden="true"><circle cx="50" cy="24" r="23" fill="#6ecabe"/><path d="M36 24l10 10 18-21" stroke="#143751" fill="none" stroke-width="5"/></svg></div><div class="bg-sky-700">Schedule →</div></a>
+    <a href="#overview" class="mat-elevation-z4"><div class="bg-color-primary"><svg class="shortcut-image" viewBox="0 0 100 48" width="90" aria-hidden="true"><path d="M26 42L50 4l24 38Z" fill="#ffc174"/></svg></div><div class="bg-sky-700">Overview →</div></a>
+  </div>
+  <article id="schedule"><h2>Schedule</h2>
+    <div class="cal-month-view"><div class="cal-header cal-cell-row"></div><div class="cal-days"><div class="cal-cell-row"></div></div></div>
+  </article>
+  <article><h2>Workshops</h2>
+    <table><thead><tr><th>Topic</th><th>Day</th><th>Room</th></tr></thead>
+    <tbody><tr><td>Design systems</td><td>Mon</td><td>Birch</td></tr><tr><td>Accessibility</td><td>Wed</td><td>Pine</td></tr></tbody></table>
+  </article>
+  <section><label>Filter <input type="search" placeholder="Workshop name"></label><button>Show details</button><button disabled>Unavailable</button></section>
+  <dialog><h2>Design systems</h2><p>Monday · 10:00 – 11:30</p><form method="dialog"><button>Close</button></form></dialog>
+</main></app-home></div>
+<app-footer-nav-bar><footer class="bg-color-primary"><a class="text-blue-300 active-route" href="#overview">Home</a><a class="text-blue-300" href="#schedule">Schedule</a></footer></app-footer-nav-bar>
+</app-layout></app-root>
+<script>
+  for(const [index, day] of ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].entries()){
+    document.querySelector('.cal-header').insertAdjacentHTML('beforeend','<div class="cal-cell">'+day+'</div>');
+    document.querySelector('.cal-days .cal-cell-row').insertAdjacentHTML('beforeend',
+      '<div class="cal-cell cal-day-cell cal-in-month '+(index===0?'cal-today':'')+'"><span class="cal-day-number day">'+(14+index)+'</span></div>');
+  }
+  document.querySelector('section button').onclick = () => document.querySelector('dialog').showModal();
+  document.querySelector('input').oninput = e => {
+    for(const row of document.querySelectorAll('tbody tr')) row.hidden = !row.textContent.toLowerCase().includes(e.target.value.toLowerCase());
+  };
+  window.onhashchange = () => {
+    for(const link of document.links) link.setAttribute('aria-current',link.hash===location.hash?'page':'false');
+    for(const link of document.querySelectorAll('footer a')) link.classList.toggle('active-route',link.hash===location.hash);
+    document.querySelector('article').replaceWith(document.querySelector('article').cloneNode(true));
+  };
+</script>
+<script type="module" src="./preview.js"></script>
+</html>

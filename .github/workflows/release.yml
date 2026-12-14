@@ -1,0 +1,60 @@
+name: Tagged release
+on:
+  push:
+    tags: ['v*.*.*']
+permissions:
+  contents: read
+jobs:
+  build:
+    if: github.event.created && !github.event.deleted
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm run check:files
+      - run: npm ci --ignore-scripts
+      - run: npx --no-install playwright install --with-deps firefox
+      - name: Build and test the tagged userscript
+        env:
+          RELEASE_REPOSITORY: ${{ github.repository }}
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: npm test
+      - run: node --check dist/dialog-enhanced.user.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: userscript
+          path: dist/dialog-enhanced.user.js
+          if-no-files-found: error
+          retention-days: 1
+  publish:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    concurrency: stable-release
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: userscript
+      - name: Publish the tested file for the existing tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          grep -Fx "// @version      ${TAG#v}" dialog-enhanced.user.js
+          latest=$(gh api "repos/$GH_REPO/releases" --jq '[.[] | select(.draft == false and .prerelease == false) | .tag_name] | .[]' | sort -V | tail -1)
+          if [[ -n "$latest" && ( "$TAG" == "$latest" || "$(printf '%s\n' "$TAG" "$latest" | sort -V | tail -1)" != "$TAG" ) ]]; then
+            echo "Release version must increase."
+            exit 1
+          fi
+          gh release create "$TAG" dialog-enhanced.user.js --verify-tag --latest --generate-notes --title "Dialog Enhanced $TAG"
