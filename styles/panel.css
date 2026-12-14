@@ -75,11 +75,25 @@ input[type=range] { width: min(34vw,145px) }
   position: fixed; inset: 12px auto auto 16px; display: var(--de-switch,none);
   z-index: 61; height: 44px; width: calc(var(--de-rail) - 32px);
   align-items: center; gap: 14px; padding-inline: 10px; border: 1px solid transparent;
-  font-size: 18px; font-weight: 650; color: var(--de-text); background: var(--de-nav);
+  font-size: 18px; font-weight: 650; color: var(--de-text,var(--ink)); background: var(--de-nav,var(--surface));
 }
-#rail:hover { background: var(--de-high) }
-#rail svg { flex: none; color: var(--de-link) }
+#rail:hover { background: var(--de-high,var(--raised)) }
+#rail svg { flex: none; color: var(--de-link,var(--accent)) }
 #rail[aria-expanded=false] svg { transform: scaleX(-1) }
 #rail[aria-expanded=false] span { display:none }
 label:has(:disabled) { color: var(--muted) }
 input:disabled, select:disabled { cursor: default }
+
+aside:not([hidden]) {
+  position: fixed; z-index: 2147483646;
+  right: 18px; bottom: calc(max(94px, 6rem + env(safe-area-inset-bottom)) + 56px);
+  width: min(330px, 100vw - 36px); max-height: calc(100dvh - 176px - env(safe-area-inset-bottom));
+  overflow: auto; display: grid; gap: 8px; box-sizing: border-box;
+  padding: 16px; border: 1px solid var(--line); border-radius: 16px;
+  background: var(--surface); color: var(--ink); box-shadow: 0 12px 40px #0003;
+  font: 14px/1.5 system-ui, sans-serif;
+}
+aside h2 { font-size: 17px; margin: 0 }
+aside p { margin: 0 0 4px; color: var(--muted) }
+#keep { background: var(--accent); color: white; font-weight: 650 }
+#dismiss { padding: 2px 9px; font-size: 18px }

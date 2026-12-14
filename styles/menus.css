@@ -1,17 +1,39 @@
-body :is([role=menu],[role=listbox],[role=tooltip]) { background-color:var(--de-panel); color:var(--de-text); border-radius:var(--de-radius); box-shadow:var(--de-shadow) }
+body :is([role=menu],[role=listbox],[role=tooltip]) {
+  background-color:var(--de-panel);
+  color:var(--de-text);
+}
 body :is([role=option],[role=menuitem]):is(:hover,:focus-visible,[aria-selected=true]) {
   background-color: var(--de-tint);
   color: var(--de-link);
 }
-body [role=tooltip] { background-color: var(--de-high); padding: 6px 10px; border-radius: 6px }
+body [role=tooltip] {
+  background-color: var(--de-high);
+}
+body [role=menu] :is(.text-gray-600,.text-xs.text-gray-600) {
+  color: var(--de-muted);
+}
+body [role=menu] .menu-divider {
+  border-color: var(--de-line);
+}
+body [role=menu] :is([mat-menu-item],[role=menuitem]):focus-visible {
+  outline: 2px solid var(--de-link);
+  outline-offset: -2px;
+}
+
+/* layout */
+body :is([role=menu],[role=listbox],[role=tooltip]) {
+  border-radius:var(--de-radius);
+  /* paint */ box-shadow:var(--de-shadow);
+}
+body [role=tooltip] {
+  padding: 6px 10px;
+  border-radius: 6px;
+}
 body [role=menu] [role=menuitem] {
   border-radius: min(8px,var(--de-radius));
   padding-inline: var(--de-space);
 }
-body [role=menu] :is(.text-gray-600,.text-xs.text-gray-600) { color: var(--de-muted) }
-body [role=menu] .text-justify { text-align: start; line-height: 1.5 }
-body [role=menu] .menu-divider { border-color: var(--de-line) }
-body [role=menu] :is([mat-menu-item],[role=menuitem]):focus-visible {
-  outline: 2px solid var(--de-link);
-  outline-offset: -2px;
+body [role=menu] .text-justify {
+  text-align: start;
+  line-height: 1.5;
 }

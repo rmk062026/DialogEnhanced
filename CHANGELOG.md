@@ -2,7 +2,22 @@
 
 Versions follow [Semantic Versioning](https://semver.org/). The earlier builds were developed locally.
 
-## 0.3.0 — Unreleased
+## 0.3.2 — Unreleased
+
+- Accept compatible HTTPS providers under `dialog.*.no` using a shared anchored include and runtime check. Require Dialog navigation and routing structure independently of bundle names.
+- Preserve native application styling on first use and reset. Separate Original colors from layout choices and keep optional enhancements off initially.
+- Add a dismissible, one-time welcome card and automatic English or Bokmål selection. Preserve stored preferences, including partial legacy records.
+- Exercise onboarding, native styling, migration and wildcard boundaries in isolated Firefox fixtures.
+
+## 0.3.1 — Local milestone
+
+- Apply dark colors in Original, Enhanced and Modern Desktop independently of geometry. Preserve original light styling in Original mode.
+- Add goal hierarchy, progress rings and badges, secondary page surfaces, compact desktop shortcuts and aligned navigation.
+- Add focus-based diagnostics, reviewed selector hints and contrast flags for unstyled surfaces.
+- Restrict activation to verified Jobloop and Blå Kors origins with a recognized public build and Angular shell. Reuse design preferences in the existing script entry.
+- Cover all nine theme and layout combinations, delayed rendering, provider isolation and unsupported builds in Firefox fixtures.
+
+## 0.3.0 — Local milestone
 
 - Add independent Original, Enhanced and Modern Desktop layouts. Existing preferences retain the bottom navigation on upgrade.
 - Reuse Angular footer links in a collapsible sidebar with automatic fallback for smaller viewports.

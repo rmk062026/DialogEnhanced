@@ -1,0 +1,100 @@
+/* Scope beyond Angular's component attributes, including styles injected later. */
+body app-goals > .bg-color-primary {
+  background-color: var(--de-nav);
+  color: var(--de-text);
+}
+body app-goals > .bg-color-primary .text-white,
+body app-goals .section-header:is(.pt-2,.pt-4),
+body app-goals .bg-color-primary .progress-hero-icon {
+  color: var(--de-text);
+  opacity: 1;
+}
+body app-goals > .bg-color-primary .text-white.uppercase,
+body app-goals .text-center.opacity-50 {
+  color: var(--de-muted);
+  opacity: 1;
+}
+body app-goals .bg-color-primary mat-progress-spinner.spinner-track {
+  --mdc-circular-progress-active-indicator-color: var(--de-track);
+  opacity: 1;
+}
+body app-goals .bg-color-primary mat-progress-spinner.spinner-indicator {
+  --mdc-circular-progress-active-indicator-color: var(--de-progress);
+}
+body app-goals mat-action-list.mat-elevation-z4.bg-white,
+body app-goals mat-action-list.bg-white .sub-goal-item {
+  background-color: var(--de-panel);
+  color: var(--de-text);
+}
+body app-goals mat-action-list.bg-white .main-goal-item {
+  background-color: var(--de-high);
+  color: var(--de-text);
+}
+body app-goals mat-action-list.bg-white .main-goal-item.completed { border-left-color: var(--de-success) }
+body app-goals mat-action-list.bg-white :is(.main-goal-item,.sub-goal-item):is(:hover,:focus-within) {
+  background-color: var(--de-tint);
+}
+body app-goals mat-action-list.bg-white :is(.main-goal-item,.sub-goal-item):focus-visible {
+  outline: 2px solid var(--de-focus);
+  outline-offset: -3px;
+}
+body app-goals mat-action-list.bg-white :is(.main-goal-title,.sub-goal-title) { color: var(--de-text) }
+body app-goals mat-action-list.bg-white .sub-goal-title.completed {
+  color: var(--de-muted);
+  opacity: 1;
+}
+body app-goals mat-action-list.bg-white :is(.goal-description,.sub-goal-description,.sub-goal-arrow) {
+  color: var(--de-muted);
+  opacity: 1;
+}
+body app-goals mat-action-list.bg-white .comment-icon { color: var(--de-link) }
+body app-goals mat-action-list.bg-white .progress-badge {
+  color: var(--de-link);
+  background-color: var(--de-nav);
+}
+body app-goals mat-action-list.bg-white .completed-label {
+  color: var(--de-success);
+  background-color: var(--de-badge);
+}
+body app-goals mat-action-list.bg-white .status-icon.completed { color: var(--de-success) }
+body app-goals mat-action-list.bg-white .status-icon.pending { color: var(--de-pending) }
+body app-goals mat-divider { border-color: var(--de-line) }
+
+/* layout */
+app-goals mat-action-list.mat-elevation-z4 {
+  border-radius: var(--de-radius);
+  /* paint */ box-shadow: var(--de-shadow);
+}
+app-goals mat-action-list.bg-white.mat-elevation-z4 .main-goal-item .main-goal-title { font-size: 1rem; font-weight: 650 }
+app-goals mat-action-list.bg-white .sub-goal-item .sub-goal-title { font-size: .925rem }
+app-goals mat-action-list.bg-white :is(.goal-description,.sub-goal-description) { font-size: .84rem }
+app-goals mat-action-list.bg-white :is(.main-goal-item,.sub-goal-item) {
+  min-block-size: calc(48px + var(--de-gap));
+}
+app-goals mat-action-list.bg-white :is(.progress-badge,.completed-label) {
+  font-variant-numeric: tabular-nums;
+  border-radius: min(10px,var(--de-radius));
+  font-size: .78rem;
+}
+app-goals .section-header.pt-4 { font-weight: 650; letter-spacing: -.01em }
+
+/* desktop */
+@media (min-width:760px) {
+  app-goals > .bg-color-primary.flex.flex-col {
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: var(--de-space);
+    padding-block: var(--de-space);
+    /* paint */ border-bottom: 1px solid var(--de-line);
+  }
+  app-goals > .bg-color-primary .mt-5.flex {
+    margin-top: 0;
+    align-items: flex-start;
+  }
+  app-goals > .flex.gap-4 {
+    max-width: min(100%, 64rem);
+    margin-inline: auto;
+    gap: var(--de-space);
+  }
+}

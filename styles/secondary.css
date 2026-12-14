@@ -1,0 +1,41 @@
+body app-my-profile .bg-color-primary {
+  color: var(--de-text);
+  background-color: var(--de-nav);
+}
+body app-my-profile .bg-color-primary .text-center.text-white { color: var(--de-text) }
+body :is(app-contacts,app-work-placement,app-my-profile) :is(mat-list,mat-card,mat-expansion-panel) {
+  background-color: var(--de-panel);
+  color: var(--de-text);
+}
+body :is(app-contacts,app-work-placement,app-my-profile) :is(mat-list-item,mat-panel-title,mat-card-title) {
+  color: var(--de-text);
+}
+body :is(app-contacts,app-work-placement,app-my-profile) :is(mat-card-subtitle,[mat-subheader]) {
+  color: var(--de-muted);
+}
+body app-work-placement .text-center.rounded-md,
+body app-home-card-slider .text.text-center.rounded-md,
+body app-page-not-found { color: var(--de-muted); border-color: var(--de-line) }
+body app-loading-box mat-spinner, body mat-spinner.mat-primary {
+  --mdc-circular-progress-active-indicator-color: var(--de-progress);
+}
+body mat-progress-bar.mat-primary {
+  --mdc-linear-progress-active-indicator-color: var(--de-progress);
+  --mdc-linear-progress-track-color: var(--de-track);
+}
+body mat-error, body .mat-mdc-form-field { --mat-form-field-error-text-color: var(--de-danger) }
+body mat-error { color: var(--de-danger) }
+body .mat-badge-warn {
+  --mat-badge-background-color: var(--de-danger);
+  --mat-badge-text-color: var(--de-bg);
+}
+body :is(app-document-upload-dialog,app-my-profile-dialog,app-my-profile-picture-dialog,app-absence-registration-dialog) {
+  color: var(--de-text);
+}
+
+/* layout */
+body app-contacts .primary-counselor-card,
+body :is(app-my-profile,app-work-placement) :is(mat-list,mat-card,mat-expansion-panel) {
+  border-radius: var(--de-radius);
+  /* paint */ box-shadow: var(--de-shadow);
+}

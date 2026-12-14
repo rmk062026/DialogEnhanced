@@ -47,6 +47,7 @@
   nav { flex-wrap:wrap; margin-bottom:4px; padding:0; background:transparent !important; box-shadow:none !important }
   nav strong { font-size:.9rem; color:var(--de-muted,#53617c) }
   footer { width:100%; padding:4px 0; z-index:10 }
+  .flex-col { flex-direction:column }
   footer a { display:flex; flex-direction:column; align-items:center; gap:4px; padding:8px 2px; font-size:clamp(9px,2.5vw,12px) }
   footer mat-icon { width:22px; height:22px }
   footer .active-route { color:white }
@@ -78,6 +79,26 @@
     body table :is(th,td) { padding:6px }
     .grid { gap:10px }
   }
+  /* Synthetic application defaults, including the reported contrast conflict. */
+  app-goals, mat-action-list { display: block }
+  app-goals > .flex { display:flex; flex-direction:column; padding:20px; gap:14px }
+  app-goals > .bg-color-primary { align-items:center; text-align:center }
+  app-goals .relative { position:relative; display:grid; place-items:center; width:100px; height:100px }
+  .relative mat-progress-spinner { position:absolute; inset:0 }
+  .relative svg { fill:none; stroke-width:8; stroke:var(--mdc-circular-progress-active-indicator-color); transform:rotate(-90deg) }
+  .spinner-track { --mdc-circular-progress-active-indicator-color:white; opacity:.2 }
+  .spinner-indicator { --mdc-circular-progress-active-indicator-color:orange }
+  .progress-hero-icon { font-size:2rem }
+  .mt-5 strong { display:block; font-size:1.5rem }
+  .uppercase { font-size:.78rem; text-transform:uppercase; letter-spacing:.1em }
+  .bg-white { background-color:white }
+  .main-goal-item[data-scope] { background-color:#eff6ff }
+  app-goals mat-action-list { overflow:hidden; margin:0; width:100% }
+  mat-list-item { display:flex; align-items:center; padding:12px; gap:10px; color:var(--mdc-list-list-item-label-text-color,black) }
+  mat-list-item > :last-child { margin-inline-start:auto }
+  .goal-description,.sub-goal-description { display:block; color:var(--mdc-list-list-item-supporting-text-color,#435271) }
+  .progress-badge,.completed-label { padding:4px 8px; white-space:nowrap; background:#dbeafe; color:#1d4ed8 }
+  .sub-goal-title.completed { text-decoration:line-through }
 </style>
 <body class="mat-app-background mat-typography">
 <app-root><app-layout><div class="content-padding"><app-home>
@@ -101,7 +122,7 @@
   <h2>Shortcuts</h2>
   <div class="grid">
     <a href="#schedule" class="mat-elevation-z4"><div class="bg-color-primary"><svg class="shortcut-image" viewBox="0 0 100 48" width="90" aria-hidden="true"><circle cx="50" cy="24" r="23" fill="#6ecabe"/><path d="M36 24l10 10 18-21" stroke="#143751" fill="none" stroke-width="5"/></svg></div><div class="bg-sky-700">Schedule →</div></a>
-    <a href="#overview" class="mat-elevation-z4"><div class="bg-color-primary"><svg class="shortcut-image" viewBox="0 0 100 48" width="90" aria-hidden="true"><path d="M26 42L50 4l24 38Z" fill="#ffc174"/></svg></div><div class="bg-sky-700">Overview →</div></a>
+    <a href="#goals" class="mat-elevation-z4"><div class="bg-color-primary"><svg class="shortcut-image" viewBox="0 0 100 48" width="90" aria-hidden="true"><path d="M26 42L50 4l24 38Z" fill="#ffc174"/></svg></div><div class="bg-sky-700">Goals →</div></a>
     <a href="#documents" class="mat-elevation-z4"><div class="bg-color-primary"><svg class="shortcut-image" viewBox="0 0 100 48" width="90" aria-hidden="true"><path fill="#a9adff" d="M27 5h17l6 7h24v30H27Z"/><path fill="#575fb2" d="M27 42l6-24h46l-5 24Z"/></svg></div><div class="bg-sky-700">Documents →</div></a>
     <a href="#messages" class="mat-elevation-z4"><div class="bg-color-primary"><svg class="shortcut-image" viewBox="0 0 100 48" width="90" aria-hidden="true"><path fill="#f496ae" d="M28 4h44v32H48l-13 9v-9h-7Z"/><path stroke="#7a3650" stroke-width="3" d="M36 15h28M36 24h18"/></svg></div><div class="bg-sky-700">Messages →</div></a>
   </div>
@@ -121,13 +142,50 @@
     </mat-action-list></app-documents></article>
   </div>
   <article id="log"><h2>Logbook</h2><app-logbook><div class="text text-center rounded-md">No entries this week</div></app-logbook></article>
+  <app-goals id="goals">
+    <div class="bg-color-primary flex flex-col">
+      <div class="relative">
+        <mat-progress-spinner class="spinner-track"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45"/></svg></mat-progress-spinner>
+        <mat-progress-spinner class="spinner-indicator" role="progressbar" aria-label="Goals completed" aria-valuenow="50"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45" pathLength="100" stroke-dasharray="50 100"/></svg></mat-progress-spinner>
+        <mat-icon class="progress-hero-icon" aria-hidden="true">✓</mat-icon>
+      </div>
+      <div class="mt-5 flex flex-col"><strong class="text-white">2 of 4</strong><span class="text-white uppercase">Goals completed</span></div>
+    </div>
+    <div class="flex flex-col gap-4">
+      <h2 class="section-header pt-4">Mine mål</h2>
+      <mat-action-list class="mat-elevation-z4 bg-white">
+        <mat-list-item tabindex="0" class="main-goal-item" data-scope>
+          <div><span class="main-goal-title">Build a portfolio</span>
+            <span class="goal-description">Design and document two projects</span></div>
+          <span class="progress-badge">1 / 2</span>
+        </mat-list-item>
+        <mat-list-item tabindex="0" class="sub-goal-item">
+          <mat-icon class="sub-goal-arrow">↳</mat-icon>
+          <div><span class="sub-goal-title completed">Draft a project brief</span>
+            <span class="sub-goal-description">Include milestones</span></div>
+          <span class="status-icon completed" aria-label="Complete">✓</span>
+        </mat-list-item>
+        <mat-list-item tabindex="0" class="sub-goal-item">
+          <mat-icon class="sub-goal-arrow">↳</mat-icon>
+          <div><span class="sub-goal-title">Review with a mentor</span>
+            <span class="sub-goal-description">Prepare feedback questions</span></div>
+          <span class="status-icon pending" aria-label="Pending">◷</span>
+        </mat-list-item>
+      </mat-action-list>
+      <mat-action-list class="mat-elevation-z4 bg-white">
+        <mat-list-item tabindex="0" class="main-goal-item completed">
+          <span class="main-goal-title">Attend a workshop</span><span class="completed-label">Complete</span>
+        </mat-list-item>
+      </mat-action-list>
+    </div>
+  </app-goals>
 </main></app-home></div>
 <app-footer-nav-bar><footer class="bg-color-primary">
-  <a class="text-blue-300 active-route" href="#overview"><mat-icon aria-hidden="true"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round"><path d="M3 10l9-7 9 7v11h-7v-7h-4v7H3Z"/></svg></mat-icon><div class="text-xs">Home</div></a>
-  <a class="text-blue-300" href="#messages"><mat-icon aria-hidden="true"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round"><path d="M3 4h18v13H9l-6 4ZM7 9h10M7 12h7"/></svg></mat-icon><div class="text-xs">Messages</div></a>
-  <a class="text-blue-300" href="#documents"><mat-icon aria-hidden="true"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M8 12h8M8 16h6"/></svg></mat-icon><div class="text-xs">Documents</div></a>
-  <a class="text-blue-300" href="#schedule"><mat-icon aria-hidden="true"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round"><path d="M3 5h18v16H3ZM7 2v6M17 2v6M3 10h18M7 15h4"/></svg></mat-icon><div class="text-xs">Calendar</div></a>
-  <a class="text-blue-300" href="#log"><mat-icon aria-hidden="true"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round"><path d="M17 3l4 4L9 19l-6 2 2-6ZM14 6l4 4"/></svg></mat-icon><div class="text-xs">Logbook</div></a></footer></app-footer-nav-bar>
+  <a class="flex flex-col text-blue-300 active-route" href="#overview"><mat-icon aria-hidden="true"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round"><path d="M3 10l9-7 9 7v11h-7v-7h-4v7H3Z"/></svg></mat-icon><div class="text-xs">Home</div></a>
+  <a class="flex flex-col text-blue-300" href="#messages"><mat-icon aria-hidden="true"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round"><path d="M3 4h18v13H9l-6 4ZM7 9h10M7 12h7"/></svg></mat-icon><div class="text-xs">Messages</div></a>
+  <a class="flex flex-col text-blue-300" href="#documents"><mat-icon aria-hidden="true"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M8 12h8M8 16h6"/></svg></mat-icon><div class="text-xs">Documents</div></a>
+  <a class="flex flex-col text-blue-300" href="#schedule"><mat-icon aria-hidden="true"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round"><path d="M3 5h18v16H3ZM7 2v6M17 2v6M3 10h18M7 15h4"/></svg></mat-icon><div class="text-xs">Calendar</div></a>
+  <a class="flex flex-col text-blue-300" href="#log"><mat-icon aria-hidden="true"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round"><path d="M17 3l4 4L9 19l-6 2 2-6ZM14 6l4 4"/></svg></mat-icon><div class="text-xs">Logbook</div></a></footer></app-footer-nav-bar>
 </app-layout></app-root>
 <script>
   for(const [index, day] of ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].entries()){

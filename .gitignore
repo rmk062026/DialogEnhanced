@@ -73,3 +73,9 @@ dialog-enhanced*.json
 chunk-*.js
 main-*.js
 styles-*.css
+
+!/COVERAGE.md
+!/src/tokens.js
+!/styles/goals.css
+!/styles/secondary.css
+!/src/platform.js

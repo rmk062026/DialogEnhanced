@@ -1,11 +1,11 @@
 @media (min-width:1080px) and (min-height:520px) {
-  app-layout:has(> app-footer-nav-bar) > app-footer-nav-bar > footer > a:has(> mat-icon) {
+  app-layout:has(> app-footer-nav-bar) > app-footer-nav-bar > footer > a.text-blue-300:has(> mat-icon) {
     justify-content: center;
-    gap: 0 !important;
-    padding-inline: 0 !important;
+    gap: 0;
+    padding-inline: 0;
   }
   /* Visually hide only the caption. Its accessible name stays in the tree. */
-  app-layout:has(> app-footer-nav-bar) > app-footer-nav-bar > footer > a:has(> mat-icon) > div.text-xs {
+  app-layout:has(> app-footer-nav-bar) > app-footer-nav-bar > footer > a.text-blue-300:has(> mat-icon) > div.text-xs {
     position: absolute;
     inline-size: 1px;
     block-size: 1px;

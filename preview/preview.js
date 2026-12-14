@@ -1,7 +1,7 @@
 import { start } from '../src/main.js';
 
 const css = {};
-await Promise.all(['base','layout','desktop','collapsed','dashboard','menus','messages','records','material','navigation','calendar','components','panel'].map(async name => {
+await Promise.all(['base','goals','secondary','layout','desktop','collapsed','dashboard','menus','messages','records','material','navigation','calendar','components','panel'].map(async name => {
   css[name] = await (await fetch('../styles/' + name + '.css')).text();
 }));
 start(css, {

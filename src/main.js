@@ -10,9 +10,12 @@ export function start(css, storage) {
   const system = matchMedia('(prefers-color-scheme: dark)');
   let panel;
   let prefs = defaults;
+  let fresh = false;
   let warning = '';
   try {
-    prefs = validate(storage.read());
+    const stored = storage.read();
+    fresh = stored === undefined;
+    if (!fresh) prefs = validate(stored);
   } catch {
     warning = 'loadError';
   }
@@ -20,6 +23,8 @@ export function start(css, storage) {
   function render(message = '') {
     const dark = prefs.theme === 'system' ? system.matches : prefs.theme === 'dark';
     style.textContent = themeCSS(prefs, dark, css);
+    if (!style.textContent) style.remove();
+    else if (!style.isConnected) document.head.append(style);
     panel.update(prefs, dark, message);
   }
 
@@ -36,9 +41,14 @@ export function start(css, storage) {
   try {
     const panelRoot = host.attachShadow({mode:'closed'});
     panel = createPanel(panelRoot, css.panel, save);
-    document.head.append(style);
     document.documentElement.append(host);
     render(warning);
+    if (fresh) {
+      // A complete record marks the first visit even if the user ignores the card.
+      panel.welcome();
+      try { storage.write(defaults); }
+      catch { render('saveError'); }
+    }
     system.addEventListener('change', () => {
       if (prefs.theme === 'system') render();
     });

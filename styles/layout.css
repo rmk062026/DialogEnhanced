@@ -8,3 +8,4 @@ app-home .grid:has(> .mat-elevation-z4) {
   align-items: stretch;
 }
 app-home-card-slider mat-card-title { letter-spacing: -.015em }
+body.mat-typography, body .mat-typography { font-size: 1rem }

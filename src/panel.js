@@ -1,7 +1,7 @@
 import { inspectAppearance } from './diagnostics.js';
 import { defaults, validate } from './preferences.js';
 import { accentFor } from './theme.js';
-import { translate } from './locale.js';
+import { translate, uiLanguage } from './locale.js';
 
 export function createPanel(root, css, save) {
   const text = key => `<span data-label="${key}"></span>`;
@@ -24,20 +24,25 @@ export function createPanel(root, css, save) {
         <path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/>
       </svg>
     </button>
+    <aside hidden aria-labelledby="welcome-heading">
+      <header><h2 id="welcome-heading" data-label="welcome"></h2><button id="dismiss">×</button></header>
+      <p>${text('hint')}</p>
+      ${action('keep')}${action('night')}${action('modern')}${action('customize')}
+    </aside>
     <dialog aria-labelledby="title">
       <header><h2 id="title">Dialog Enhanced</h2><button id="close">×</button></header>
       <div role="status"></div>
       ${group('general',toggle('enabled')+`<label>${text('language')}<select name="language">
-        <option value="en">English</option><option value="nb">Norsk bokmål</option></select></label>`+
-        select('theme',['system','dark','light'])+select('layout',['original','enhanced','desktop']))}
+        <option value="auto" data-label="auto"></option><option value="en">English</option><option value="nb">Norsk bokmål</option></select></label>`+
+        select('theme',['original','system','dark','light'])+select('layout',['original','enhanced','desktop']))}
       ${group('appearance',`<label>${text('accent')}<input type="color" name="accent"></label>`+
         range('size',14,22)+range('radius',0,24)+toggle('typography')+toggle('animations'))}
       ${group('layout',select('density',['comfortable','compact'])+select('card',['small','medium','large'])+
         range('sidebar',200,320)+range('content',920,1760)+toggle('collapsed')+`<p>${text('caption')}</p>`)}
-      ${group('features',['navigation','dashboard','illustrations','calendar','messages','documents','logbook','menus','components'].map(toggle).join(''))}
+      ${group('features',['navigation','dashboard','goals','secondary','illustrations','calendar','messages','documents','logbook','menus','components'].map(toggle).join(''))}
       ${group('advanced',`<footer>${action('import')}${action('export')}${action('reset')}</footer>
         <input type="file" hidden accept=".json,application/json">`)}
-      ${group('diagnostics',`<p>${text('help')}</p>${action('inspect')} ${action('report')}<pre></pre>`)}
+      ${group('diagnostics',`<p>${text('help')}</p>${action('inspect')} ${action('focusSample')} ${action('report')}<pre></pre>`)}
       ${group('about',`<p>Dialog Enhanced · MIT</p><p>${text('intro')}</p>`)}
     </dialog>`;
   const sheet = document.createElement('style');
@@ -48,10 +53,21 @@ export function createPanel(root, css, save) {
   const file = find('[type=file]');
   const status = find('[role=status]');
   let current;
-  const local = key => translate(key,current.language);
+  const local = key => translate(key,root.host.lang);
   const rail = find('#rail');
   rail.onclick = () => save({...current,collapsed:!current.collapsed});
-  find('#open').onclick = () => { clearTimeout(timer); dialog.showModal(); };
+  const welcome = find('aside');
+  const launcher = find('#open');
+  function dismiss() {
+    welcome.hidden = true;
+    launcher.focus({preventScroll:true});
+  }
+  launcher.onclick = () => { clearTimeout(timer); dismiss(); dialog.showModal(); };
+  find('#customize').onclick = () => launcher.click();
+  find('#dismiss').onclick = find('#keep').onclick = dismiss;
+  welcome.onkeydown = event => { if (event.key === 'Escape') dismiss(); };
+  find('#night').onclick = () => { dismiss(); save({...current,theme:'dark'}); };
+  find('#modern').onclick = () => { dismiss(); save({...current,layout:'desktop'}); };
   find('#close').onclick = () => dialog.close();
   dialog.oninput = ({target}) => {
     if (!target.name) return;
@@ -98,15 +114,16 @@ export function createPanel(root, css, save) {
     find('pre').textContent = '';
   }
   dialog.onclose = clearReport;
-  find('#inspect').onclick = () => {
+  find('#inspect').onclick = () => sample(false);
+  find('#focusSample').onclick = () => sample(true);
+  function sample(focusMode) {
     dialog.close();
     // The close event fires asynchronously. Arm sampling after it clears old results.
     dialog.addEventListener('close', () => {
       timer = setTimeout(() => {
         try {
-          const hovered = document.querySelectorAll(':hover');
-          const target = hovered[hovered.length - 1];
-          if (!target || target === root.host) throw Error();
+          const target = focusMode ? document.activeElement : Array.from(document.querySelectorAll(':hover')).at(-1);
+          if (!target || target === root.host || target === document.body || target === document.documentElement) throw Error();
           report = inspectAppearance(target);
           find('pre').textContent = JSON.stringify(report, null, 2);
           exportReport.disabled = false;
@@ -118,13 +135,14 @@ export function createPanel(root, css, save) {
     }, {once:true});
   };
   return {
+    welcome() { welcome.hidden = false; },
     update(p, dark, message) {
       const relabel = current?.language !== p.language;
       current = p;
       if (relabel) {
-        root.host.lang = p.language;
+        root.host.lang = uiLanguage(p.language);
         for (const el of root.querySelectorAll('[data-label]')) el.textContent = local(el.dataset.label);
-        for (const key of ['open','close']) find('#'+key).setAttribute('aria-label',local(key));
+        for (const key of ['open','close','dismiss']) find('#'+key).setAttribute('aria-label',local(key));
       }
       rail.title = local(p.collapsed ? 'expand' : 'collapse');
       rail.setAttribute('aria-label',rail.title);
@@ -136,6 +154,7 @@ export function createPanel(root, css, save) {
         if (input.type === 'checkbox') input.checked = p[input.name];
         else input.value = p[input.name];
       }
+      find('[name=accent]').disabled = p.theme === 'original';
       for (const control of root.querySelectorAll('[name=sidebar],[name=content],[name=collapsed],[name=card]')) {
         control.disabled = p.layout !== 'desktop';
       }

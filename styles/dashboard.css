@@ -1,15 +1,16 @@
 body mat-card, app-home .grid .mat-elevation-z4 {
   background-color: var(--de-panel);
   color: var(--de-text);
-  border-radius: var(--de-radius);
-  box-shadow: var(--de-shadow);
 }
 app-home-card-slider mat-card {
-  background-color: var(--de-panel) !important;
-  border-radius: var(--de-radius) !important;
+  background-color: var(--de-panel);
 }
-app-home-card-slider .dot { background-color: var(--de-secondary) !important }
-app-home-card-slider .dot.active { background-color: var(--de-link) !important }
+body app-home-card-slider .navigation-wrapper .dot {
+  background-color: var(--de-secondary);
+}
+body app-home-card-slider .navigation-wrapper .dot.active {
+  background-color: var(--de-link);
+}
 app-home .grid .mat-elevation-z4 .bg-color-primary {
   background-color: var(--de-high);
   background-image: radial-gradient(ellipse at center, color-mix(in srgb, var(--de-accent) 16%, transparent), transparent 72%);
@@ -18,19 +19,82 @@ app-home .grid .mat-elevation-z4.bg-sky-700 > .text-white,
 app-home .grid .mat-elevation-z4 .bg-sky-700 {
   background-color: var(--de-panel);
   color: var(--de-text);
+}
+app-home .grid .mat-elevation-z4 .bg-sky-700 mat-icon {
+  color: var(--de-link);
+}
+app-home .grid .mat-elevation-z4.bg-sky-700:is(:hover,:focus-within) > .text-white,
+app-home .grid .mat-elevation-z4:is(:hover,:focus-within) .bg-sky-700 {
+  background-color: var(--de-tint);
+  color: var(--de-link);
+}
+app-home-card-slider :is(app-home-activity-item,app-home-work-placement-item):is(:hover,:focus-within) {
+  background-color: var(--de-tint);
+}
+
+body app-home-card-slider .bg-sky-700.text-white { color: var(--de-text); background-color: var(--de-high) }
+
+/* layout */
+body mat-card, app-home .grid .mat-elevation-z4 {
+  border-radius: var(--de-radius);
+  /* paint */ box-shadow: var(--de-shadow);
+}
+app-home-card-slider mat-card {
+  border-radius: var(--de-radius);
+}
+app-home .grid .mat-elevation-z4.bg-sky-700 > .text-white,
+app-home .grid .mat-elevation-z4 .bg-sky-700 {
   padding: var(--de-gap);
   font-weight: 550;
 }
-app-home .grid .mat-elevation-z4 .bg-sky-700 mat-icon { color: var(--de-link) }
 app-home .grid .mat-elevation-z4:is(:hover,:focus-within) {
-  box-shadow: 0 0 0 1px var(--de-link), 0 6px 20px #0004;
+  /* paint */ box-shadow: 0 0 0 1px var(--de-link), 0 6px 20px var(--de-shadow-ink);
 }
-app-home .grid .mat-elevation-z4.bg-sky-700:is(:hover,:focus-within) > .text-white,
-app-home .grid .mat-elevation-z4:is(:hover,:focus-within) .bg-sky-700 { background-color: var(--de-tint); color: var(--de-link) }
 app-home-card-slider :is(app-home-activity-item,app-home-work-placement-item) {
   display: block;
   border-radius: var(--de-radius);
 }
-app-home-card-slider :is(app-home-activity-item,app-home-work-placement-item):is(:hover,:focus-within) {
-  background-color: var(--de-tint);
+
+/* desktop */
+@media (min-width:760px) {
+  app-home .grid:has(> .mat-elevation-z4) {
+    grid-template-columns: repeat(auto-fit,minmax(min(100%,var(--de-card)),1fr));
+    gap: var(--de-space);
+  }
+  app-home .grid > .mat-elevation-z4.col-span-2 { grid-column: auto }
+  app-home .grid > .mat-elevation-z4:has(.shortcut-image) {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    min-width: 0;
+  }
+  app-home .grid > .mat-elevation-z4 .bg-color-primary:has(> .shortcut-image) {
+    flex: 0 0 calc(var(--de-card) * .29);
+    padding: 0;
+    place-items: center;
+    display: grid;
+  }
+  app-home .grid .bg-color-primary .shortcut-image {
+    inline-size: min(48px,calc(var(--de-card) * .23));
+    block-size: 42px;
+    object-fit: contain;
+  }
+  app-home .grid > .mat-elevation-z4 .bg-sky-700,
+  app-home .grid > .mat-elevation-z4.bg-sky-700 > .text-white {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    min-width: 0;
+    min-height: calc(46px + var(--de-space));
+    padding: var(--de-gap);
+    overflow-wrap: anywhere;
+  }
+  app-home-card-slider .active-day-card-list .rounded-full.h-20 {
+    width: 3rem;
+    height: 3rem;
+  }
+  app-home-card-slider .active-day-card-list .text-3xl {
+    font-size: 1.4rem;
+    font-variant-numeric: tabular-nums;
+  }
 }

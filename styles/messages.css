@@ -1,9 +1,3 @@
-app-chat .message-width {
-  border-radius: var(--de-radius);
-  padding: calc(var(--de-gap) * .8) var(--de-space);
-  line-height: 1.5;
-  overflow-wrap: anywhere;
-}
 app-chat .message-width.bg-slate-200, app-chat .fixed .bg-white {
   background-color: var(--de-panel);
   color: var(--de-text);
@@ -11,9 +5,34 @@ app-chat .message-width.bg-slate-200, app-chat .fixed .bg-white {
 app-chat .message-width.bg-color-primary {
   background-color: var(--de-tint);
   color: var(--de-text);
-  box-shadow: inset 0 0 0 1px var(--de-link);
 }
-app-chat .arrow-right-primary-sm { border-left-color: var(--de-link) }
-app-chat .arrow-left-sm { border-right-color: var(--de-panel) }
-app-chat .fixed .bg-white { border-top: 1px solid var(--de-line) }
-app-chat textarea.bg-slate-200 { background: var(--de-high); color: var(--de-text); min-width: 0 }
+app-chat .arrow-right-primary-sm {
+  border-left-color: var(--de-link);
+}
+app-chat .arrow-left-sm {
+  border-right-color: var(--de-panel);
+}
+app-chat .fixed .bg-white {
+  border-top-color: var(--de-line);
+}
+app-chat textarea.bg-slate-200 {
+  background: var(--de-high);
+  color: var(--de-text);
+}
+
+/* layout */
+app-chat .message-width {
+  border-radius: var(--de-radius);
+  padding: calc(var(--de-gap) * .8) var(--de-space);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+app-chat .message-width.bg-color-primary {
+  /* paint */ box-shadow: inset 0 0 0 1px var(--de-link);
+}
+app-chat .fixed .bg-white {
+  /* paint */ border-top: 1px solid var(--de-line);
+}
+app-chat textarea.bg-slate-200 {
+  min-width: 0;
+}

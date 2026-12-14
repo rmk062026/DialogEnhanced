@@ -22,11 +22,17 @@ Open [the preview](http://127.0.0.1:8080/preview/). Press Ctrl+C to stop. The lo
 - `build.js` combines named imports and source modules in dependency order. Settings translations live in `src/locale.js`. Keep imports on single lines and top-level names unique. For new files update the build, preview, preview server and distribution inventory as applicable.
 - `npm run build` writes one ignored file at `dist/dialog-enhanced.user.js`. Local builds omit update links. Never distribute the development build as a release.
 
+## Extending coverage
+
+Review [COVERAGE.md](COVERAGE.md) before changing detection. Keep the anchored regex in `src/platform.js` shared between metadata and runtime. Test positive and negative shell fixtures before broadening recognition. Keep provider branding separate. The development preview bypasses the platform gate locally and is never bundled.
+
+The palette, layout values, status colors and interaction tokens live in `src/tokens.js`. In component CSS, place dark palette rules first, optional geometry below `/* layout */` and desktop-only geometry below `/* desktop */`. Keep these section markers intact. Prefix optional border and shadow declarations in geometry sections with `/* paint */` so Original theme can omit them. Set explicit foreground and background pairs for new surfaces and test late-injected styles in synthetic fixtures.
+
 ## Before the first public push
 
 1. Keep the [MIT license](LICENSE) in source distributions and standalone builds. Check that contributions are original or compatible with the license.
 2. Check your Git author name and email before committing. Use a GitHub no-reply address if preferred. Review `git status --short --ignored`, `git diff --cached`, and all commits including author metadata. Run `npm run check:files` before pushing. Its path allowlist cannot detect sensitive content inside permitted files. Never force-add ignored files or upload a ZIP of the workspace.
-3. Keep private feedback, exports, local browser data and upstream application bundles outside Git. Use only synthetic fixtures. Never publish Jobloop assets.
+3. Keep private feedback, exports, local browser data and upstream application bundles outside Git. Use only synthetic fixtures. Never publish provider assets.
 4. When publication is authorized, enable private vulnerability reporting and Issues on GitHub, protect the default branch and restrict creation, movement and deletion of `v*` tags to trusted maintainers. Require review for workflow changes. The publishing job needs permission to write release assets.
 
 ## Publishing a stable version

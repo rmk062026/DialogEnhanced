@@ -1,30 +1,80 @@
 body :is(article, dialog, [role=dialog]) {
   background-color: var(--de-panel);
   color: var(--de-text);
-  border: 1px solid var(--de-line);
-  border-radius: var(--de-radius);
-  padding: calc(2 * var(--de-gap));
-  box-shadow: var(--de-shadow);
+  border-color: var(--de-line);
 }
-body :is(button, .mat-mdc-raised-button, .mat-mdc-outlined-button) { border-radius: min(8px, var(--de-radius)) }
 body :is(button:not([class]), select, textarea, input:not([type]), input:is([type=text],[type=search],[type=date])):not(.mat-mdc-form-field *) {
   background-color: var(--de-high);
   color: var(--de-text);
-  border: 1px solid var(--de-line);
+  border-color: var(--de-line);
+  accent-color: var(--de-link);
+}
+body button:not([class]):enabled {
+  color: var(--de-link);
+}
+body button:not([class]):enabled:hover {
+  background-color: var(--de-tint);
+  border-color: var(--de-link);
+}
+body :where(button, input, select, textarea):disabled {
+  color: GrayText;
+}
+body table {
+  background-color: var(--de-panel);
+  color: var(--de-text);
+}
+body :is(td, th) {
+  border-bottom-color: var(--de-line);
+}
+body th {
+  background-color: var(--de-high);
+  color: var(--de-muted);
+}
+body tbody tr:hover {
+  background-color: var(--de-tint);
+}
+body :is(input,textarea)::placeholder {
+  color: var(--de-muted);
+  opacity: 1;
+}
+body :is(select,textarea,input):not([disabled],[aria-invalid=true]):focus-visible {
+  border-color: var(--de-link);
+}
+body :is(input,select,textarea):not(.mat-mdc-form-field *):focus-visible,
+body button:not([class]):focus-visible {
+  outline: 2px solid var(--de-link);
+  outline-offset: 2px;
+}
+body dialog::backdrop {
+  background: var(--de-scrim);
+}
+
+/* layout */
+body :is(article, dialog, [role=dialog]) {
+  /* paint */ border: 1px solid var(--de-line);
+  border-radius: var(--de-radius);
+  padding: calc(2 * var(--de-gap));
+  /* paint */ box-shadow: var(--de-shadow);
+}
+body :is(button, .mat-mdc-raised-button, .mat-mdc-outlined-button) {
+  border-radius: min(8px, var(--de-radius));
+}
+body :is(button:not([class]), select, textarea, input:not([type]), input:is([type=text],[type=search],[type=date])):not(.mat-mdc-form-field *) {
+  /* paint */ border: 1px solid var(--de-line);
   border-radius: min(8px, var(--de-radius));
   padding: var(--de-gap);
   font: inherit;
-  accent-color: var(--de-link);
 }
-body button:not([class]):enabled { color: var(--de-link); cursor: pointer }
-body button:not([class]):enabled:hover { background-color: var(--de-tint); border-color: var(--de-link) }
-body :where(button, input, select, textarea):disabled { color: GrayText }
-body table { background-color: var(--de-panel); color: var(--de-text); border-spacing: 0 }
-body :is(td, th) { padding: var(--de-gap); border-bottom: 1px solid var(--de-line) }
-body th { background-color: var(--de-high); color: var(--de-muted) }
-body tbody tr:hover { background-color: var(--de-tint) }
-body :is(input,textarea)::placeholder { color: var(--de-muted); opacity: 1 }
-body :is(select,textarea,input):not([disabled],[aria-invalid=true]):focus-visible { border-color: var(--de-link) }
+body button:not([class]):enabled {
+  cursor: pointer;
+}
+body table {
+  border-spacing: 0;
+}
+body :is(td, th) {
+  padding: var(--de-gap);
+  /* paint */ border-bottom: 1px solid var(--de-line);
+}
 body.mat-app-background {
   --mat-menu-container-shape: var(--de-radius);
   --mdc-dialog-container-shape: var(--de-radius);
@@ -34,11 +84,10 @@ body.mat-app-background {
 body :is(button:not([class]), select, input[type=search]):not(.mat-mdc-form-field *) {
   min-block-size: calc(28px + var(--de-gap));
 }
-body :is(input,select,textarea):not(.mat-mdc-form-field *):focus-visible,
-body button:not([class]):focus-visible {
-  outline: 2px solid var(--de-link);
-  outline-offset: 2px;
+body :is(table,dialog) {
+  font-variant-numeric: tabular-nums;
 }
-body :is(table,dialog) { font-variant-numeric: tabular-nums }
-body table th { font-size: .9em; font-weight: 600 }
-body dialog::backdrop { background: rgb(8 12 24 / .48) }
+body table th {
+  font-size: .9em;
+  font-weight: 600;
+}

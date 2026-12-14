@@ -2,37 +2,42 @@ body :is(.cal-month-view, .cal-week-view, .cal-day-view) {
   background-color: var(--de-panel);
   color: var(--de-text);
   border-color: var(--de-line);
-  border-radius: var(--de-radius);
 }
 body .cal-month-view :is(.cal-days, .cal-cell-row, .cal-day-cell),
 body .cal-week-view :is(.cal-header, .cal-day-headers, .cal-hour-segment, .cal-time-events, .cal-day-column) {
   border-color: var(--de-line);
 }
-body .cal-month-view .cal-cell-row:hover { background-color: transparent }
+body .cal-month-view .cal-cell-row:hover {
+  background-color: transparent;
+}
 body .cal-month-view .cal-header,
 body .cal-week-view .cal-day-headers,
-body .cal-week-view .cal-hour-odd { background-color: var(--de-high) }
+body .cal-week-view .cal-hour-odd {
+  background-color: var(--de-high);
+}
 body .cal-month-view .cal-cell-row .cal-day-cell:is(:hover,.cal-today),
 body .cal-week-view .cal-day-headers .cal-header:is(:hover,.cal-today),
 body .cal-week-view .cal-hour:not(.cal-hour-odd) .cal-hour-segment:hover,
 body .cal-week-view .cal-hour-odd .cal-hour-segment:hover {
   background-color: var(--de-tint);
 }
-body .cal-month-view .cal-day-cell.cal-today {
-  box-shadow: inset 0 0 0 2px var(--de-link);
-  border-radius: min(8px,var(--de-radius));
+body .cal-month-view .cal-in-month .cal-day-number {
+  opacity: 1;
+  color: var(--de-text);
 }
-body .cal-month-view .cal-in-month .cal-day-number { opacity: 1; color: var(--de-text) }
-body .cal-month-view .cal-today .cal-day-number { color: var(--de-link); font-weight: 700 }
-body .cal-month-view .cal-day-cell .day { color: var(--de-text) }
+body .cal-month-view .cal-today .cal-day-number {
+  color: var(--de-link);
+}
+body .cal-month-view .cal-day-cell .day {
+  color: var(--de-text);
+}
 body .cal-month-view .cal-day-cell .day.today {
   background-color: var(--de-link);
-  color: var(--de-bg, white);
+  color: var(--de-bg);
 }
 body .cal-month-view .cal-day-cell .day.selected {
   background-color: var(--de-tint);
   color: var(--de-text);
-  box-shadow: inset 0 0 0 2px var(--de-link);
 }
 body .cal-month-view .cal-cell-row .cal-cell:hover,
 body .cal-week-view .cal-day-headers .cal-header:hover,
@@ -41,11 +46,42 @@ body .cal-month-view .cal-open-day-events {
   color: var(--de-text);
 }
 body .cal-week-view .cal-time-events,
-body .cal-week-view .cal-day-columns { background-color: var(--de-panel) }
-body .cal-tooltip .cal-tooltip-inner { background-color: var(--de-high); color: var(--de-text) }
+body .cal-week-view .cal-day-columns {
+  background-color: var(--de-panel);
+}
+body .cal-tooltip .cal-tooltip-inner {
+  background-color: var(--de-high);
+  color: var(--de-text);
+}
+body .cal-month-view .cal-header .cal-cell {
+  color: var(--de-muted);
+}
+body .cal-week-view .cal-time {
+  color: var(--de-muted);
+}
+
+body app-activities .calendar-container .keen-slider.bg-white { background-color: var(--de-panel); color: var(--de-text) }
+body app-activities .today-marker-container .today-marker.bg-color-primary { background-color: var(--de-link) }
+body app-activities .today-marker-container .today-marker-line.border-color-primary { border-color: var(--de-link) }
+body app-activities .today-marker-container .today-marker-line.border-color-primary .today-marker-text.mat-caption.border-color-primary { color: var(--de-text); background-color: var(--de-panel); border-color: var(--de-link) }
+/* layout */
+body :is(.cal-month-view, .cal-week-view, .cal-day-view) {
+  border-radius: var(--de-radius);
+}
+body .cal-month-view .cal-day-cell.cal-today {
+  /* paint */ box-shadow: inset 0 0 0 2px var(--de-link);
+  border-radius: min(8px,var(--de-radius));
+}
+body .cal-month-view .cal-today .cal-day-number {
+  font-weight: 700;
+}
+body .cal-month-view .cal-day-cell .day.selected {
+  /* paint */ box-shadow: inset 0 0 0 2px var(--de-link);
+}
 body .cal-month-view .cal-header .cal-cell {
   padding-block: var(--de-gap);
   font-weight: 600;
-  color: var(--de-muted);
 }
-body .cal-week-view .cal-time { font-variant-numeric: tabular-nums; color: var(--de-muted) }
+body .cal-week-view .cal-time {
+  font-variant-numeric: tabular-nums;
+}
