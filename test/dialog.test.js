@@ -7,13 +7,29 @@ import {firefox} from 'playwright';
 import {validate, defaults} from '../src/preferences.js';
 import {themeCSS, accentFor} from '../src/theme.js';
 
+// Firefox serializes color-mix() as fractional color(srgb ...), while other
+// computed colors use rgb(). Resolve both through the browser's color parser.
+async function renderedContrast(page, colors) {
+  const channels = await page.evaluate(pair => {
+    const context=document.createElement('canvas').getContext('2d');
+    return pair.map(value=>{
+      context.clearRect(0,0,1,1);
+      context.fillStyle=value;
+      context.fillRect(0,0,1,1);
+      return Array.from(context.getImageData(0,0,1,1).data);
+    });
+  },colors);
+  assert.ok(channels.every(rgb=>rgb[3]===255), 'Expected opaque color pair '+colors);
+  return contrastRatio(...channels);
+}
+
 const bundle = readFileSync('dist/dialog-enhanced.user.js','utf8');
 
 test('strict preferences, defaults and malicious imports', () => {
   assert.deepEqual(validate({}), defaults);
   for(const bad of [null, [], {enabled:1}, {theme:'auto'}, {density:false}, {size:30},
     {accent:'#123456;}'}, JSON.parse('{"__proto__":{}}')]) assert.throws(()=>validate(bad));
-  assert.equal(themeCSS(defaults,false,{}),'');
+  assert.equal(themeCSS({...defaults,layout:'original'},false,{}),'');
   assert.equal(themeCSS({...defaults,enabled:false},true,{}),'');
   assert.notEqual(accentFor('#000000',true),'rgb(0 0 0)');
 });
@@ -106,7 +122,7 @@ test('Firefox synthetic SPA and preferences', async t=>{
     });
     assert.equal(colors[0][0],colors[1][0]);
     assert.equal(colors[2][1],'rgb(33, 38, 45)');
-    for(const pair of colors) assert.ok(contrastRatio(...pair.map(v=>v.match(/\d+/g).map(Number)))>=4.5);
+    for(const pair of colors) assert.ok(await renderedContrast(page,pair)>=4.5, pair.join(" / "));
   });
   const shadow = ()=>page.locator('.cal-today').evaluate(e=>getComputedStyle(e).boxShadow);
   assert.notEqual(await shadow(),'none');
@@ -130,10 +146,10 @@ test('Firefox synthetic SPA and preferences', async t=>{
       const sample = document.createElement('div');
       sample.id = 'private-identifier';
       sample.className = 'text-black private-class';
-      sample.style.cssText = 'position:fixed;top:5px;left:5px;background:#111;color:#222;--de-link:private-token';
+      sample.style.cssText = 'position:fixed;top:110px;left:5px;background:color(srgb 0.1 0.1 0.1);color:#222;--de-link:private-token';
       sample.textContent = 'private-text';
       document.body.append(sample);
-      panel.querySelector('details').open=true;
+      panel.querySelector('#group-diagnostics').open=true;
     });
     await click('#inspect');
     await page.locator('#private-identifier').hover();
@@ -143,6 +159,7 @@ test('Firefox synthetic SPA and preferences', async t=>{
     const record=JSON.parse(data)[0];
     assert.deepEqual(record.classes,['text-black']);
     assert.equal(record.check,'potentially low');
+    assert.deepEqual(record.background,[26,26,26,1]);
     assert.equal(record.tag,'div');
   });
   await page.evaluate(()=>{window.GM_setValue=()=>{throw Error()};});
@@ -221,4 +238,177 @@ test('late components, selected dates, focus, status colors and restoration', as
   await page.emulateMedia({colorScheme:'light'});
   await page.waitForFunction(()=>!getComputedStyle(document.body).getPropertyValue('--de-bg'));
   assert.notEqual(await get('dialog','backgroundColor'),'rgb(28, 33, 40)');
+});
+
+test('0.2 preferences migrate without opting in to a sidebar',()=>{
+  const legacy={theme:'light',components:false,calendar:false,animations:false,accent:'#107aea'};
+  const migrated=validate(legacy);
+  assert.equal(migrated.layout,'enhanced');
+  assert.equal(migrated.dashboard,false);
+  assert.equal(migrated.menus,false);
+  for(const key of Object.keys(legacy)) assert.equal(migrated[key],legacy[key]);
+  for(const invalid of [{layout:'mobile'},{language:'de'},{radius:25},{card:'huge'},{content:0},{sidebar:400},{collapsed:'yes'}])
+    assert.throws(()=>validate(invalid));
+});
+
+async function desktopFixture(t) {
+  const page=await browser.newPage({viewport:{width:1440,height:900},colorScheme:'dark',reducedMotion:'reduce'});
+  t.after(()=>page.close());
+  page.setDefaultTimeout(4000);
+  const fixture=readFileSync('preview/index.html','utf8').replace(/<script type="module".*<\/script>/,'');
+  await page.route('**/*',r=>r.fulfill({contentType:'text/html',body:fixture}));
+  await page.goto('https://dialog.jobloop.no/mock');
+  await page.evaluate(()=>{
+    const attach=Element.prototype.attachShadow;
+    Element.prototype.attachShadow=function(options){ return window.panel=attach.call(this,options); };
+    window.GM_getValue=()=>({layout:'desktop'});
+    window.GM_setValue=(_,p)=>window.saved=p;
+    window.originalFooter=document.querySelector('footer');
+    window.originalLinks=[...originalFooter.children];
+    window.snapshot=()=>['footer','mat-toolbar','.content-padding','.grid','body','.message-width','mat-card'].map(s=>{
+      const el=document.querySelector(s);
+      const {x,y,width,height}=el.getBoundingClientRect();
+      const {backgroundColor,color}=getComputedStyle(el);
+      return {x,y,width,height,backgroundColor,color};
+    });
+    window.initial=snapshot();
+  });
+  await page.addScriptTag({content:bundle});
+  const set=(name,value)=>page.evaluate(([name,value])=>{
+    const el=panel.querySelector('[name='+name+']');
+    if(el.type==='checkbox') el.checked=value;
+    else el.value=value;
+    el.dispatchEvent(new Event('input',{bubbles:true}));
+  },[name,value]);
+  return {page,set,css:(s,key)=>page.locator(s).first().evaluate((el,key)=>getComputedStyle(el)[key],key)};
+}
+
+test('desktop keyboard collapse keeps Angular links, labels and route state',async t=>{
+  const {page,set,css}=await desktopFixture(t);
+  await set('sidebar',288);
+  assert.equal(await css('footer','width'),'288px');
+  assert.equal(await css('mat-toolbar','left'),'288px');
+  await page.evaluate(()=>panel.querySelector('#rail').focus());
+  await page.keyboard.press('Enter');
+  assert.equal(await css('footer','width'),'76px');
+  assert.equal(await page.evaluate(()=>saved.collapsed),true);
+  const link=page.getByRole('link',{name:'Calendar',exact:true});
+  await link.focus();
+  assert.notEqual(await link.evaluate(el=>getComputedStyle(el).outlineStyle),'none');
+  await page.keyboard.press('Enter');
+  await page.waitForSelector('footer .active-route[href="#schedule"]');
+  assert.ok(await page.evaluate(()=>originalLinks.every((link,i)=>originalFooter.children[i]===link)));
+  await page.evaluate(()=>panel.querySelector('#rail').focus());
+  await page.keyboard.press('Space');
+  assert.equal(await css('footer','width'),'288px');
+});
+
+test('responsive breakpoints and dynamic footer fallback',async t=>{
+  const {page,set,css}=await desktopFixture(t);
+  await set('collapsed',true);
+  for(const [width,height,desktop] of [[390,844,false],[820,900,false],[1079,800,false],[1080,519,false],[1080,520,true],[1440,900,true]]){
+    await page.setViewportSize({width,height});
+    assert.equal(await css('footer','width'),(desktop?76:width)+'px');
+    assert.equal(await page.evaluate(()=>getComputedStyle(panel.querySelector('#rail')).display),desktop?'flex':'none');
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
+    assert.equal(await css('footer .text-xs','position'),desktop?'absolute':'static');
+  }
+  await page.evaluate(()=>originalFooter.remove());
+  assert.equal(await css('app-layout','paddingLeft'),'0px');
+  assert.equal(await page.evaluate(()=>getComputedStyle(panel.querySelector('#rail')).display),'none');
+  await page.evaluate(()=>document.querySelector('app-footer-nav-bar').append(originalFooter.cloneNode(true)));
+  assert.equal(await css('footer','width'),'76px');
+});
+
+test('theme changes never move the chosen navigation and disabling restores the fixture',async t=>{
+  const {page,set,css}=await desktopFixture(t);
+  for (const layout of ['original','enhanced','desktop']){
+    await set('layout',layout);
+    for(const theme of ['light','dark']){
+      await set('theme',theme);
+      assert.equal(await css('footer','width'),layout==='desktop'?'236px':'1440px');
+      assert.equal(await css('body','backgroundColor'),theme==='dark'?'rgb(13, 17, 23)':'rgb(255, 255, 255)');
+    }
+  }
+  await set('enabled',false);
+  assert.deepEqual(await page.evaluate(()=>snapshot()),await page.evaluate(()=>initial));
+  assert.equal(await page.evaluate(()=>getComputedStyle(panel.querySelector('#rail')).display),'none');
+});
+
+test('independent route styles, dynamic elements, density and decorative art',async t=>{
+  const {page,set,css}=await desktopFixture(t);
+  await set('radius',18);
+  assert.equal(await css('.message-width','borderRadius'),'18px');
+  await set('messages',false);
+  assert.equal(await css('.message-width','borderRadius'),'0px');
+  assert.equal(await css('app-logbook .text','borderRadius'),'18px');
+  await set('documents',false);
+  assert.equal(await css('app-documents mat-action-list','boxShadow'),'none');
+  await set('content',960);
+  assert.equal(await css('.content-padding','maxWidth'),'960px');
+  await set('density','compact');
+  assert.equal(await css('.grid','gap'),'12px');
+  await set('card','small');
+  const small=await css('.grid','gridTemplateColumns');
+  await set('card','large');
+  assert.notEqual(await css('.grid','gridTemplateColumns'),small);
+  await set('illustrations',false);
+  assert.equal(await css('.grid .bg-color-primary','display'),'none');
+  assert.ok(await page.locator('.grid .bg-sky-700').first().isVisible());
+  await page.evaluate(()=>{
+    document.querySelector('.grid .bg-color-primary').innerHTML='<img class="shortcut-image" alt="Important diagram">';
+    document.querySelector('app-chat').insertAdjacentHTML('beforeend','<div class="fixed w-full"><div class="bg-white"></div></div>');
+  });
+  assert.notEqual(await css('.grid .bg-color-primary','display'),'none');
+  assert.equal(await css('app-chat .fixed','width'),'1204px');
+});
+
+test('settings language, keyboard escape, categories and focus restoration',async t=>{
+  const {page,set}=await desktopFixture(t);
+  await page.evaluate(()=>panel.querySelector('#open').focus());
+  await page.keyboard.press('Enter');
+  assert.equal(await page.evaluate(()=>panel.querySelectorAll('details').length),7);
+  await set('language','nb');
+  assert.equal(await page.evaluate(()=>panel.querySelector('#group-layout summary').textContent),'Oppsett');
+  assert.equal(await page.evaluate(()=>panel.querySelector('#rail').title),'Slå sammen sidefeltet');
+  await page.keyboard.press('Escape');
+  await page.waitForFunction(()=>!panel.querySelector('dialog').open);
+  assert.equal(await page.evaluate(()=>panel.activeElement?.id),'open');
+});
+
+test('viewport lab renders three synthetic sizes without external requests',async t=>{
+  const page=await browser.newPage();
+  t.after(()=>page.close());
+  const external=[];
+  await page.route('**/*',route=>{
+    const url=new URL(route.request().url());
+    if(url.origin!=='http://127.0.0.1:8080'||!/^\/(preview|src|styles)\/[a-z]+\.(js|html|css)$/.test(url.pathname)){
+      external.push(url.origin);
+      return route.abort();
+    }
+    return route.fulfill({path:'.'+url.pathname});
+  });
+  await page.goto('http://127.0.0.1:8080/preview/viewports.html');
+  const frame=page.frameLocator('iframe');
+  await frame.locator('#dialog-enhanced-ui').waitFor({state:'attached'});
+  for(const width of [1440,820,390]){
+    await page.locator('[data-width="'+width+'"]').click();
+    await frame.locator('footer').evaluate(e=>new Promise(resolve=>e.ownerDocument.defaultView.requestAnimationFrame(()=>resolve())));
+    assert.equal(await frame.locator('footer').evaluate(el=>el.offsetWidth),width===1440?236:width);
+  }
+  assert.deepEqual(external,[]);
+});
+
+test('desktop light theme preserves active navigation and menu readability',async t=>{
+  const {page,set,css}=await desktopFixture(t);
+  await set('theme','light');
+  await set('accent','#ffffff');
+  await page.locator('[popovertarget=profile]').first().click();
+  assert.ok(await page.locator('#profile').isVisible());
+  const ink=await css('footer .active-route','color');
+  const surface=await css('footer .active-route','backgroundColor');
+  assert.ok(await renderedContrast(page,[ink,surface])>=4.5, ink+" / "+surface);
+  await page.keyboard.press('Escape');
+  await set('layout','original');
+  assert.deepEqual(await page.evaluate(()=>snapshot()),await page.evaluate(()=>initial));
 });

@@ -7,7 +7,7 @@
   --de-line: #30363D;
   --de-text: #E6EDF3;
   --de-secondary: #8B949E;
-  --de-radius: 12px;
+
   --de-tint: color-mix(in srgb, var(--de-accent) 10%, var(--de-nav));
   --de-muted: var(--de-secondary);
 }

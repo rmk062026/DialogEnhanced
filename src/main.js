@@ -14,7 +14,7 @@ export function start(css, storage) {
   try {
     prefs = validate(storage.read());
   } catch {
-    warning = 'Could not load preferences. Using defaults.';
+    warning = 'loadError';
   }
 
   function render(message = '') {
@@ -28,7 +28,7 @@ export function start(css, storage) {
     try {
       storage.write(prefs);
     } catch {
-      message = 'Changes apply here but could not be saved.';
+      message = 'saveError';
     }
     render(message);
   }

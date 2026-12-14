@@ -1,11 +1,19 @@
 // Only reviewed static vocabulary can cross the export boundary.
-const safeTags = new Set(('html body main article section div header footer nav a span p h1 h2 h3 h4 button input select textarea dialog table th td ul li img svg app-root app-layout app-home app-header-nav-bar app-footer-nav-bar app-home-card-slider mat-toolbar mat-card mat-card-title mat-card-header mat-card-content mat-icon mat-action-list').split(' '));
-const safeClasses = new Set(('mat-typography mat-app-background mat-toolbar mat-primary mat-warn mat-mdc-form-field mat-mdc-list-item mat-mdc-button-base mat-mdc-raised-button mat-mdc-card-content mat-elevation-z4 grid content-padding bg-white bg-color-primary bg-sky-700 active-route clip-path shortcut-image active-day-card text-white text-black text-gray-600 text-blue-300 cal-month-view cal-day-cell cal-header cal-week-view cal-today day selected today').split(' '));
+const safeTags = new Set(('html body main article section div header footer nav a span p h1 h2 h3 h4 button input select textarea dialog table th td ul li img svg app-chat app-documents app-logbook app-root app-layout app-home app-header-nav-bar app-footer-nav-bar app-home-card-slider mat-toolbar mat-card mat-card-title mat-card-header mat-card-content mat-icon mat-action-list').split(' '));
+const safeClasses = new Set(('mat-typography mat-app-background mat-toolbar mat-primary mat-warn mat-mdc-form-field mat-mdc-list-item mat-mdc-button-base mat-mdc-raised-button mat-mdc-card-content mat-elevation-z4 grid content-padding message-width scroll-container search-input bg-white bg-color-primary bg-sky-700 active-route clip-path shortcut-image active-day-card text-white text-black text-gray-600 text-blue-300 cal-month-view cal-day-cell cal-header cal-week-view cal-today day selected today').split(' '));
 const inspectedTokens = ['--de-bg','--de-text','--de-panel','--de-accent','--de-link',
   '--mat-toolbar-container-background-color','--mdc-elevated-card-container-color',
   '--mdc-dialog-container-color','--mat-menu-container-color','--mat-option-label-text-color'];
 
 function parseRGB(value) {
+  // Firefox can serialize color-mix() as fractional sRGB rather than rgb().
+  const srgb = /^color\(srgb ([01](?:\.\d{1,10})?) ([01](?:\.\d{1,10})?) ([01](?:\.\d{1,10})?)(?: \/ ([01](?:\.\d{1,10})?))?\)$/.exec(value);
+  if (srgb) {
+    const channels = srgb.slice(1,4).map(Number);
+    const alpha = Number(srgb[4] ?? 1);
+    if (alpha > 1 || channels.some(channel => channel > 1)) return null;
+    return [...channels.map(channel => Math.round(channel*255)),alpha];
+  }
   const match = /^rgba?\((\d{1,3}), (\d{1,3}), (\d{1,3})(?:, (0|1|0?\.\d+))?\)$/.exec(value);
   if (!match) return null;
   return [...match.slice(1,4).map(Number), Number(match[4] ?? 1)];

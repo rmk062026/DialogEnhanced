@@ -1,0 +1,10 @@
+/* Enhanced keeps the application's header and bottom navigation. */
+app-layout > .content-padding {
+  box-sizing: border-box;
+  min-inline-size: 0;
+}
+app-home .grid:has(> .mat-elevation-z4) {
+  gap: var(--de-space);
+  align-items: stretch;
+}
+app-home-card-slider mat-card-title { letter-spacing: -.015em }

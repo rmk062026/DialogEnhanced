@@ -9,9 +9,9 @@ const allowed = new Set([
   '.github/workflows/ci.yml','.github/workflows/release.yml',
   '.github/ISSUE_TEMPLATE/bug.md','.github/ISSUE_TEMPLATE/feature.md',
   'scripts/check-files.js','scripts/metadata.js','scripts/preview.js',
-  'preview/index.html','preview/preview.js','test/dialog.test.js','test/release.test.js',
-  ...['main','preferences','theme','diagnostics','panel'].map(n=>'src/'+n+'.js'),
-  ...['base','material','components','navigation','calendar','panel'].map(n=>'styles/'+n+'.css')
+  'preview/viewports.html','preview/index.html','preview/preview.js','test/dialog.test.js','test/release.test.js',
+  ...['main','preferences','theme','diagnostics','locale','panel'].map(n=>'src/'+n+'.js'),
+  ...['base','layout','desktop','collapsed','dashboard','menus','messages','records','material','navigation','calendar','components','panel'].map(n=>'styles/'+n+'.css')
 ]);
 for (const path of paths) {
   if (!allowed.has(path) || !lstatSync(path).isFile()) {

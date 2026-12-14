@@ -1,0 +1,104 @@
+/* Light surfaces are local to the layout. Dark tokens win by specificity. */
+:where(html) {
+  --de-nav: #f6f8fc;
+  --de-panel: #fff;
+  --de-high: #f0f4f9;
+  --de-line: #d5dce7;
+  --de-text: #192334;
+  --de-secondary: #526075;
+  --de-muted: var(--de-secondary);
+  --de-tint: color-mix(in srgb,var(--de-accent) 8%,white);
+}
+@media (min-width: 760px) {
+  app-home .grid:has(> .mat-elevation-z4) {
+    grid-template-columns: repeat(auto-fit,minmax(min(100%,var(--de-card)),1fr));
+  }
+  app-home .grid > .mat-elevation-z4.col-span-2 { grid-column: auto }
+  app-home .grid .bg-color-primary:has(> .shortcut-image) {
+    min-block-size: calc(var(--de-card) * .41);
+    display: grid;
+    place-items: center;
+  }
+  app-home .grid .mat-elevation-z4 .bg-sky-700 {
+    padding: var(--de-space);
+    font-size: .92rem;
+  }
+}
+@media (min-width: 1080px) and (min-height: 520px) {
+  :root:has(app-layout > app-footer-nav-bar > footer > a > mat-icon) {
+    --de-switch: flex;
+  }
+  app-layout:has(> app-footer-nav-bar > footer > a > mat-icon) {
+    display: block;
+    padding-inline-start: var(--de-rail);
+    box-sizing: border-box;
+    & > .content-padding {
+      max-inline-size: var(--de-max);
+      margin-inline: auto;
+      padding-bottom: 32px;
+    }
+    & app-header-nav-bar mat-toolbar,
+    & :is(app-chat,app-documents,app-logbook) .fixed.w-full {
+      inset-inline-start: var(--de-rail) !important;
+      width: calc(100% - var(--de-rail)) !important;
+      box-sizing: border-box;
+    }
+    & app-header-nav-bar mat-toolbar {
+      padding-inline: clamp(20px,3vw,48px) !important;
+      letter-spacing: -.018em;
+      border-bottom: 1px solid var(--de-line);
+    }
+    & app-chat .fixed.w-full { bottom: 0 }
+    & > app-footer-nav-bar > footer {
+      position: fixed !important;
+      inset: 0 auto 0 0;
+      width: var(--de-rail) !important;
+      height: 100dvh;
+      padding: 76px 10px 24px;
+      box-sizing: border-box;
+      display: flex !important;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: flex-start;
+      gap: 6px;
+      border-right: 1px solid var(--de-line);
+      overflow-y: auto;
+      z-index: 60;
+    }
+    & > app-footer-nav-bar > footer > a {
+      display: flex;
+      align-items: center;
+      flex-direction: row;
+      gap: 14px;
+      min-height: 46px;
+      padding: 10px 16px;
+      box-sizing: border-box;
+      flex-shrink: 0;
+      border-radius: var(--de-radius);
+      font-size: .925rem;
+      font-weight: 550;
+      line-height: 1.4;
+      text-decoration: none;
+    }
+    & > app-footer-nav-bar > footer > a > mat-icon { flex: none }
+    & > app-footer-nav-bar > footer > a > div.text-xs {
+      font-size: inherit;
+      margin: 0;
+      overflow-wrap: anywhere;
+    }
+    & > app-footer-nav-bar > footer > a.active-route {
+      box-shadow: inset 3px 0 var(--de-link) !important;
+    }
+    & > app-footer-nav-bar > footer > a:focus-visible {
+      outline: 2px solid currentColor !important;
+      outline-offset: -2px;
+    }
+  }
+}
+/* Allow the receiving page to place focus rings outside the content. */
+app-layout .content-padding :is(a, button, input, [tabindex]):focus-visible {
+  scroll-margin-block: 86px;
+}
+@media (min-width:760px) and (max-width:960px) {
+  app-home .grid:has(> .mat-elevation-z4) { grid-template-columns: repeat(2,minmax(0,1fr)) }
+}

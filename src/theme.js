@@ -13,25 +13,54 @@ export function accentFor(hex, dark) {
   return 'rgb(' + rgb.join(' ') + ')';
 }
 
+// A missing shell leaves all navigation in its original position. The toggle inside
+// the shadow root inherits its visibility from the same CSS condition.
 export function themeCSS(p, dark, css) {
-  if (!p.enabled || !dark) return '';
+  if (!p.enabled) return '';
+  const desktop = p.layout === 'desktop';
+  const enhanced = p.layout !== 'original';
+  if (!dark && !enhanced) return '';
   const compact = p.density === 'compact';
-  return [
-    `:root {
-      --de-accent: ${p.accent};
-      --de-link: ${accentFor(p.accent, true)};
-      --de-gap: ${compact ? 6 : 12}px;
-      font-size: ${p.size}px !important;
-    }`,
-    css.base, css.material,
-    p.typography && 'body, .mat-typography {font-family: system-ui, sans-serif !important; line-height: 1.55;}',
-    p.navigation && css.navigation,
-    p.components && css.components,
-    p.calendar && css.calendar,
-    p.animations && `@media (prefers-reduced-motion: no-preference) {
-      ${[p.navigation && 'nav a, app-footer-nav-bar footer > a', p.components && 'button:not([class]), app-home .grid .mat-elevation-z4 .bg-sky-700', p.calendar && '.cal-month-view .cal-day-cell'].filter(Boolean).join(', ') || ':root:not(*)'} {
-        transition: background-color 150ms, border-color 150ms;
+  const card = {small:156, medium:210, large:300}[p.card];
+  const modules = [`:root {
+    --de-accent: ${p.accent};
+    --de-link: ${accentFor(p.accent,dark)};
+    --de-gap: ${compact ? 6 : 12}px;
+    --de-radius: ${p.radius}px;
+    --de-space: ${compact ? 12 : 20}px;
+    --de-card: ${card}px;
+    --de-max: ${p.content}px;
+    --de-rail: ${p.collapsed ? 76 : p.sidebar}px;
+    --de-shadow: 0 0 0 1px var(--de-line), 0 5px 16px #0001;
+    --de-font: system-ui, sans-serif;
+    ${dark || desktop || p.size !== 16 ? 'font-size:'+p.size+'px !important;' : ''}
+  }`];
+  if (dark) modules.push(css.base, css.material);
+  if (enhanced) {
+    modules.push(css.layout);
+    if (desktop) modules.push(css.desktop);
+    if (desktop && p.collapsed) modules.push(css.collapsed);
+    if (dark || desktop) {
+      if (p.typography) modules.push('body, .mat-typography {font-family:var(--de-font) !important;line-height:1.55}');
+      if (p.navigation) modules.push(css.navigation);
+      if (p.components) modules.push(css.components);
+      if (p.dashboard) modules.push(css.dashboard);
+      if (p.calendar) modules.push(css.calendar);
+      if (p.menus) modules.push(css.menus);
+      if (p.messages) modules.push(css.messages);
+      for (const route of ['documents','logbook']) {
+        if (p[route]) modules.push(css.records.replaceAll('APP_RECORDS','app-'+route));
       }
-    }`
-  ].filter(Boolean).join('\n');
+    }
+    if (!p.illustrations) modules.push(`
+      app-home .grid .mat-elevation-z4 .bg-color-primary:has(+ .bg-sky-700):has(> .shortcut-image:only-child:is([aria-hidden=true],img:not([alt]),img[alt=""])) {
+        display:none;
+      }`);
+    if (p.animations && (desktop || dark)) modules.push(`@media (prefers-reduced-motion: no-preference) {
+      app-footer-nav-bar footer > a, app-home .grid .mat-elevation-z4, button:not([class]) {
+        transition: background-color 150ms, border-color 150ms, box-shadow 150ms;
+      }
+    }`);
+  }
+  return modules.filter(Boolean).join('\n');
 }

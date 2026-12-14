@@ -4,10 +4,10 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 const read = path => readFileSync(path, 'utf8');
 const { version } = JSON.parse(read('package.json'));
 const updates = updateMetadata(process.env.RELEASE_REPOSITORY, process.env.RELEASE_TAG, version);
-const styles = Object.fromEntries(['base','material','navigation','calendar','components','panel']
+const styles = Object.fromEntries(['base','layout','desktop','collapsed','dashboard','menus','messages','records','material','navigation','calendar','components','panel']
   .map(name => [name, read('styles/' + name + '.css')]));
 // Static, named imports only. Keep the bundle readable and dependency-free.
-const source = ['preferences','theme','diagnostics','panel','main'].map(name =>
+const source = ['preferences','theme','diagnostics','locale','panel','main'].map(name =>
   read('src/' + name + '.js').replace(/^import .*;$/gm, '').replace(/^export /gm, '')
 ).join('\n');
 const bundle = `// ==UserScript==

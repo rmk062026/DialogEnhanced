@@ -19,11 +19,19 @@
 /src/*
 !/src/diagnostics.js
 !/src/main.js
+!/src/locale.js
 !/src/panel.js
 !/src/preferences.js
 !/src/theme.js
 /styles/*
 !/styles/base.css
+!/styles/desktop.css
+!/styles/collapsed.css
+!/styles/layout.css
+!/styles/dashboard.css
+!/styles/menus.css
+!/styles/messages.css
+!/styles/records.css
 !/styles/calendar.css
 !/styles/components.css
 !/styles/material.css
@@ -31,6 +39,7 @@
 !/styles/panel.css
 /preview/*
 !/preview/index.html
+!/preview/viewports.html
 !/preview/preview.js
 /scripts/*
 !/scripts/check-files.js

@@ -32,29 +32,102 @@
   .shortcut-image { display:block; margin:auto }
   .cal-day-cell .day { color:#000; padding:4px; border-radius:50% }
   main { padding-bottom:96px }
+
+  * { box-sizing:border-box; scroll-margin-top:76px }
+  .fixed { position:fixed }
+  .w-full { width:100% }
+  .content-padding { padding-top:56px }
+  mat-toolbar { position:fixed; inset:0 0 auto; z-index:10; width:100%; height:56px;
+    justify-content:space-between; font-weight:600; padding-inline:24px }
+  mat-toolbar button { color:inherit; border:0; background:none; cursor:pointer; font:inherit }
+  [role=menu] { margin:62px 12px auto auto; border:none; padding:10px; min-width:190px }
+  [role=menu] button { display:block; width:100%; text-align:left }
+  main { width:94%; margin: 28px auto; gap:var(--de-space,18px); grid-template-columns:minmax(0,1fr) }
+  h1 { font-size:clamp(24px,3vw,34px); margin-bottom:2px }
+  nav { flex-wrap:wrap; margin-bottom:4px; padding:0; background:transparent !important; box-shadow:none !important }
+  nav strong { font-size:.9rem; color:var(--de-muted,#53617c) }
+  footer { width:100%; padding:4px 0; z-index:10 }
+  footer a { display:flex; flex-direction:column; align-items:center; gap:4px; padding:8px 2px; font-size:clamp(9px,2.5vw,12px) }
+  footer mat-icon { width:22px; height:22px }
+  footer .active-route { color:white }
+  .panels { display:grid; grid-template-columns: minmax(0,1.3fr) minmax(0,1fr); gap:var(--de-space,18px) }
+  .panels > * { min-width:0 }
+  mat-card-title { font-size:1.1rem; font-weight:600 }
+  mat-card-content { display:grid; gap:12px; margin-top:18px }
+  app-home-activity-item { display:block; padding:10px; background:var(--de-high,#edf2fa) }
+  time { font-variant-numeric:tabular-nums; color:var(--de-link,#3850a2); margin-right:12px; font-weight:bold }
+  .cal-cell { padding:6px 1px; font-size:.85em }
+  .cal-header { color:var(--de-muted,#455265) }
+  .cal-day-cell { padding-top:14px }
+  .grid a { display:grid; grid-template-rows:1fr auto; font-weight:550 }
+  .grid .bg-sky-700 { padding-inline:12px }
+  .grid a .bg-color-primary { display:grid; place-items:center }
+  .message-width { width:fit-content; margin:.6em 0 }
+  .message-width.bg-color-primary { margin-left:auto }
+  app-documents,app-logbook,app-chat { display:block }
+  mat-action-list,[mat-list-item] { display:block; width:auto }
+  [mat-list-item] { padding:12px }
+  input { max-width:100% }
+  @media(max-width:800px) {
+    .panels { grid-template-columns:minmax(0,1fr) }
+    main { font-size:14px }
+    nav { gap:4px }
+    nav strong { width:100% }
+    nav a { font-size:13px }
+    table { font-size:12px }
+    body table :is(th,td) { padding:6px }
+    .grid { gap:10px }
+  }
 </style>
 <body class="mat-app-background mat-typography">
 <app-root><app-layout><div class="content-padding"><app-home>
-<app-header-nav-bar><mat-toolbar class="mat-toolbar mat-primary">Workspace <span>Home</span></mat-toolbar></app-header-nav-bar>
-<nav><strong>Dialog · Preview</strong><a href="#overview" aria-current="page">Overview</a><a href="#schedule">Schedule</a></nav>
+<app-header-nav-bar><mat-toolbar class="mat-toolbar mat-primary"><span>Workspace</span><div>
+<button class="preview" popovertarget="alerts">Updates · 2</button>　<button class="preview" popovertarget="profile">Alex ▾</button>
+</div></mat-toolbar></app-header-nav-bar>
+<div id="alerts" role="menu" popover><p>Workshop starts at 10:00</p><p>New document available</p></div>
+<div id="profile" role="menu" popover><button role="menuitem" popovertarget="profile">Profile</button></div>
 <main id="overview">
-  <div><h1>Weekly overview</h1>14 – 20 December 2026</div>
-  <app-home-card-slider><mat-card><mat-card-title>Planned activities</mat-card-title><mat-card-content><p>Two workshops this week</p></mat-card-content></mat-card></app-home-card-slider>
+  <h1>Weekly overview</h1>
+  <nav><strong>14 – 20 December 2026</strong><a href="#overview" aria-current="page">Overview</a><a href="#schedule">Schedule</a></nav>
+  <div class="panels">
+    <app-home-card-slider><mat-card><mat-card-title>Up next</mat-card-title><mat-card-content>
+      <app-home-activity-item><time>10:00</time> Design systems · Birch</app-home-activity-item>
+      <app-home-activity-item><time>13:30</time> Portfolio review · Pine</app-home-activity-item>
+    </mat-card-content></mat-card></app-home-card-slider>
+    <article id="schedule"><h2>Schedule</h2>
+      <div class="cal-month-view"><div class="cal-header cal-cell-row"></div><div class="cal-days"><div class="cal-cell-row"></div></div></div>
+    </article>
+  </div>
+  <h2>Shortcuts</h2>
   <div class="grid">
     <a href="#schedule" class="mat-elevation-z4"><div class="bg-color-primary"><svg class="shortcut-image" viewBox="0 0 100 48" width="90" aria-hidden="true"><circle cx="50" cy="24" r="23" fill="#6ecabe"/><path d="M36 24l10 10 18-21" stroke="#143751" fill="none" stroke-width="5"/></svg></div><div class="bg-sky-700">Schedule →</div></a>
     <a href="#overview" class="mat-elevation-z4"><div class="bg-color-primary"><svg class="shortcut-image" viewBox="0 0 100 48" width="90" aria-hidden="true"><path d="M26 42L50 4l24 38Z" fill="#ffc174"/></svg></div><div class="bg-sky-700">Overview →</div></a>
+    <a href="#documents" class="mat-elevation-z4"><div class="bg-color-primary"><svg class="shortcut-image" viewBox="0 0 100 48" width="90" aria-hidden="true"><path fill="#a9adff" d="M27 5h17l6 7h24v30H27Z"/><path fill="#575fb2" d="M27 42l6-24h46l-5 24Z"/></svg></div><div class="bg-sky-700">Documents →</div></a>
+    <a href="#messages" class="mat-elevation-z4"><div class="bg-color-primary"><svg class="shortcut-image" viewBox="0 0 100 48" width="90" aria-hidden="true"><path fill="#f496ae" d="M28 4h44v32H48l-13 9v-9h-7Z"/><path stroke="#7a3650" stroke-width="3" d="M36 15h28M36 24h18"/></svg></div><div class="bg-sky-700">Messages →</div></a>
   </div>
-  <article id="schedule"><h2>Schedule</h2>
-    <div class="cal-month-view"><div class="cal-header cal-cell-row"></div><div class="cal-days"><div class="cal-cell-row"></div></div></div>
-  </article>
   <article><h2>Workshops</h2>
     <table><thead><tr><th>Topic</th><th>Day</th><th>Room</th></tr></thead>
     <tbody><tr><td>Design systems</td><td>Mon</td><td>Birch</td></tr><tr><td>Accessibility</td><td>Wed</td><td>Pine</td></tr></tbody></table>
   </article>
   <section><label>Filter <input type="search" placeholder="Workshop name"></label><button>Show details</button><button disabled>Unavailable</button></section>
   <dialog><h2>Design systems</h2><p>Monday · 10:00 – 11:30</p><form method="dialog"><button>Close</button></form></dialog>
+  <div class="panels">
+    <article id="messages"><h2>Messages</h2><app-chat>
+      <div class="message-width bg-slate-200">Is the workshop still in Birch?</div>
+      <div class="message-width bg-color-primary">Yes, see you at ten!</div>
+    </app-chat></article>
+    <article id="documents"><h2>Documents</h2><app-documents><mat-action-list>
+      <button mat-list-item>Workshop outline.pdf</button><button mat-list-item>Course notes.txt</button>
+    </mat-action-list></app-documents></article>
+  </div>
+  <article id="log"><h2>Logbook</h2><app-logbook><div class="text text-center rounded-md">No entries this week</div></app-logbook></article>
 </main></app-home></div>
-<app-footer-nav-bar><footer class="bg-color-primary"><a class="text-blue-300 active-route" href="#overview">Home</a><a class="text-blue-300" href="#schedule">Schedule</a></footer></app-footer-nav-bar>
+<app-footer-nav-bar><footer class="bg-color-primary">
+  <a class="text-blue-300 active-route" href="#overview"><mat-icon aria-hidden="true"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round"><path d="M3 10l9-7 9 7v11h-7v-7h-4v7H3Z"/></svg></mat-icon><div class="text-xs">Home</div></a>
+  <a class="text-blue-300" href="#messages"><mat-icon aria-hidden="true"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round"><path d="M3 4h18v13H9l-6 4ZM7 9h10M7 12h7"/></svg></mat-icon><div class="text-xs">Messages</div></a>
+  <a class="text-blue-300" href="#documents"><mat-icon aria-hidden="true"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M8 12h8M8 16h6"/></svg></mat-icon><div class="text-xs">Documents</div></a>
+  <a class="text-blue-300" href="#schedule"><mat-icon aria-hidden="true"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round"><path d="M3 5h18v16H3ZM7 2v6M17 2v6M3 10h18M7 15h4"/></svg></mat-icon><div class="text-xs">Calendar</div></a>
+  <a class="text-blue-300" href="#log"><mat-icon aria-hidden="true"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round"><path d="M17 3l4 4L9 19l-6 2 2-6ZM14 6l4 4"/></svg></mat-icon><div class="text-xs">Logbook</div></a></footer></app-footer-nav-bar>
 </app-layout></app-root>
 <script>
   for(const [index, day] of ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].entries()){

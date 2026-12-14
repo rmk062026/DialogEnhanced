@@ -1,0 +1,22 @@
+APP_RECORDS .fixed .bg-white {
+  background-color: var(--de-nav);
+  color: var(--de-text);
+  border-bottom: 1px solid var(--de-line);
+}
+APP_RECORDS .search-input { min-width: 0 }
+APP_RECORDS :is(mat-action-list,mat-selection-list) {
+  display: block;
+  margin: var(--de-space);
+  border-radius: var(--de-radius);
+  background-color: var(--de-panel);
+  box-shadow: var(--de-shadow);
+}
+APP_RECORDS [mat-list-item] { border-bottom: 1px solid var(--de-line) }
+APP_RECORDS [mat-list-item]:is(:hover,:focus-visible) { background-color: var(--de-tint) }
+APP_RECORDS .text.text-center.rounded-md {
+  padding: calc(2 * var(--de-space));
+  color: var(--de-muted);
+  background-color: var(--de-panel);
+  border: 1px dashed var(--de-line);
+  border-radius: var(--de-radius);
+}

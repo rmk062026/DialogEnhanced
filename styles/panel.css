@@ -63,3 +63,23 @@ details { margin-top: 6px; color: var(--muted); font-size: 13px }
 summary { cursor: pointer }
 pre { max-height: 180px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere }
 button:disabled { opacity: .65; cursor: default }
+dialog { width: min(436px,96vw); padding-top: 0; scrollbar-gutter: stable }
+header { position: sticky; top: 0; background: var(--surface); z-index: 1 }
+details { border-bottom: 1px solid var(--line); padding-bottom: 6px }
+details:last-child { border: none }
+summary { padding-block: 8px; color: var(--ink); font-size: 15px; font-weight: 600 }
+summary::marker, details[open] summary { color: var(--accent) }
+label { color: var(--ink); font-size: 14px; min-height: 44px }
+input[type=range] { width: min(34vw,145px) }
+#rail {
+  position: fixed; inset: 12px auto auto 16px; display: var(--de-switch,none);
+  z-index: 61; height: 44px; width: calc(var(--de-rail) - 32px);
+  align-items: center; gap: 14px; padding-inline: 10px; border: 1px solid transparent;
+  font-size: 18px; font-weight: 650; color: var(--de-text); background: var(--de-nav);
+}
+#rail:hover { background: var(--de-high) }
+#rail svg { flex: none; color: var(--de-link) }
+#rail[aria-expanded=false] svg { transform: scaleX(-1) }
+#rail[aria-expanded=false] span { display:none }
+label:has(:disabled) { color: var(--muted) }
+input:disabled, select:disabled { cursor: default }

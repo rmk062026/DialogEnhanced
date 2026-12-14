@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dialog Enhanced · Viewport lab</title>
+<style>
+  body { background:#0d1117;color:#e6edf3;font:15px system-ui;margin:16px;text-align:center }
+  button { font:inherit;border:1px solid #46546b;color:inherit;background:#1c2128;padding:9px;border-radius:9px;margin:4px }
+  button[aria-pressed=true] { background:#818cf8;color:#101422 }
+  iframe { display:block; border:1px solid #30363d; margin:16px auto;border-radius:12px }
+</style>
+<h1>Dialog Enhanced</h1>
+<p>Synthetic preview · Resize the frame without reloading</p>
+<button data-width="1440" aria-pressed="true">Desktop · 1440</button>
+<button data-width="820">Tablet · 820</button>
+<button data-width="390">Mobile · 390</button>
+<iframe width="1440" height="900" src="./index.html" title="Synthetic Dialog dashboard"></iframe>
+<script>
+  for(const button of document.querySelectorAll('button')) button.onclick=()=>{
+    for(const option of document.querySelectorAll('button')) option.setAttribute('aria-pressed',option===button);
+    document.querySelector('iframe').width=button.dataset.width;
+  };
+</script>
+</html>

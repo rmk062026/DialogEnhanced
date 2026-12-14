@@ -2,6 +2,15 @@
 
 Versions follow [Semantic Versioning](https://semver.org/). The earlier builds were developed locally.
 
+## 0.3.0 — Unreleased
+
+- Add independent Original, Enhanced and Modern Desktop layouts. Existing preferences retain the bottom navigation on upgrade.
+- Reuse Angular footer links in a collapsible sidebar with automatic fallback for smaller viewports.
+- Add responsive shortcut grids, density, corner radius, width controls and optional decorative illustration hiding.
+- Separate dashboard, chat, records and menu styles. Improve form controls, calendar headers and keyboard focus.
+- Organize settings into seven sections with English and Norwegian Bokmål labels.
+- Add a synthetic viewport preview and regression coverage for migration, keyboard interaction, responsive layout, dynamic content and restoration.
+
 ## 0.2.1 — 2026-12-14
 
 - Adopt the MIT License for original Dialog Enhanced code and embed the notice in standalone builds.

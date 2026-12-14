@@ -19,7 +19,7 @@ Open [the preview](http://127.0.0.1:8080/preview/). Press Ctrl+C to stop. The lo
 - Edit `src/preferences.js` for defaults and validation. Preserve the preferences key and migrate older objects before changing field names or types.
 - `src/main.js` mounts the settings host and theme. `src/panel.js` manages the closed shadow root. Diagnostics use explicit allowlists in `src/diagnostics.js`.
 - `src/theme.js` assembles the CSS modules in `styles/`. Verify selectors against public markup or sanitized examples. Preserve status colors and focus indicators.
-- `build.js` combines named imports and source modules in dependency order. Keep imports on single lines and top-level names unique. For new files update the build, preview, preview server and distribution inventory as applicable.
+- `build.js` combines named imports and source modules in dependency order. Settings translations live in `src/locale.js`. Keep imports on single lines and top-level names unique. For new files update the build, preview, preview server and distribution inventory as applicable.
 - `npm run build` writes one ignored file at `dist/dialog-enhanced.user.js`. Local builds omit update links. Never distribute the development build as a release.
 
 ## Before the first public push
@@ -33,7 +33,7 @@ Open [the preview](http://127.0.0.1:8080/preview/). Press Ctrl+C to stop. The lo
 
 Only perform the following steps when publication is intended. Branch pushes and pull requests run CI without creating a release.
 
-1. Use a stable numeric version higher than the last release. For a new version run `npm version patch --no-git-tag-version` or select minor or major. The first candidate is already 0.2.1. Update CHANGELOG.md with the version and date.
+1. Use a stable numeric version higher than the last release. For a new version run `npm version patch --no-git-tag-version` or select minor or major. Update CHANGELOG.md with the version and date.
 2. Run the tests and distribution check. Review and merge the version, lockfile, source and changelog. Wait for CI to pass on the exact commit.
 3. From that clean, reviewed commit, create and push one annotated tag. The tag push triggers publication.
 

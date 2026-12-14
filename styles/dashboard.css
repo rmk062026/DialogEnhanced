@@ -1,0 +1,36 @@
+body mat-card, app-home .grid .mat-elevation-z4 {
+  background-color: var(--de-panel);
+  color: var(--de-text);
+  border-radius: var(--de-radius);
+  box-shadow: var(--de-shadow);
+}
+app-home-card-slider mat-card {
+  background-color: var(--de-panel) !important;
+  border-radius: var(--de-radius) !important;
+}
+app-home-card-slider .dot { background-color: var(--de-secondary) !important }
+app-home-card-slider .dot.active { background-color: var(--de-link) !important }
+app-home .grid .mat-elevation-z4 .bg-color-primary {
+  background-color: var(--de-high);
+  background-image: radial-gradient(ellipse at center, color-mix(in srgb, var(--de-accent) 16%, transparent), transparent 72%);
+}
+app-home .grid .mat-elevation-z4.bg-sky-700 > .text-white,
+app-home .grid .mat-elevation-z4 .bg-sky-700 {
+  background-color: var(--de-panel);
+  color: var(--de-text);
+  padding: var(--de-gap);
+  font-weight: 550;
+}
+app-home .grid .mat-elevation-z4 .bg-sky-700 mat-icon { color: var(--de-link) }
+app-home .grid .mat-elevation-z4:is(:hover,:focus-within) {
+  box-shadow: 0 0 0 1px var(--de-link), 0 6px 20px #0004;
+}
+app-home .grid .mat-elevation-z4.bg-sky-700:is(:hover,:focus-within) > .text-white,
+app-home .grid .mat-elevation-z4:is(:hover,:focus-within) .bg-sky-700 { background-color: var(--de-tint); color: var(--de-link) }
+app-home-card-slider :is(app-home-activity-item,app-home-work-placement-item) {
+  display: block;
+  border-radius: var(--de-radius);
+}
+app-home-card-slider :is(app-home-activity-item,app-home-work-placement-item):is(:hover,:focus-within) {
+  background-color: var(--de-tint);
+}

@@ -4,14 +4,14 @@ body :is(article, dialog, [role=dialog]) {
   border: 1px solid var(--de-line);
   border-radius: var(--de-radius);
   padding: calc(2 * var(--de-gap));
-  box-shadow: 0 6px 18px #0002;
+  box-shadow: var(--de-shadow);
 }
-body :is(button, .mat-mdc-raised-button, .mat-mdc-outlined-button) { border-radius: 8px }
+body :is(button, .mat-mdc-raised-button, .mat-mdc-outlined-button) { border-radius: min(8px, var(--de-radius)) }
 body :is(button:not([class]), select, textarea, input:not([type]), input:is([type=text],[type=search],[type=date])):not(.mat-mdc-form-field *) {
   background-color: var(--de-high);
   color: var(--de-text);
   border: 1px solid var(--de-line);
-  border-radius: 8px;
+  border-radius: min(8px, var(--de-radius));
   padding: var(--de-gap);
   font: inherit;
   accent-color: var(--de-link);
@@ -23,41 +23,6 @@ body table { background-color: var(--de-panel); color: var(--de-text); border-sp
 body :is(td, th) { padding: var(--de-gap); border-bottom: 1px solid var(--de-line) }
 body th { background-color: var(--de-high); color: var(--de-muted) }
 body tbody tr:hover { background-color: var(--de-tint) }
-body mat-card, app-home .grid .mat-elevation-z4,
-body :is([role=menu],[role=listbox],[role=tooltip]) {
-  background-color: var(--de-panel);
-  color: var(--de-text);
-  border-radius: var(--de-radius);
-  box-shadow: 0 0 0 1px var(--de-line), 0 5px 16px #0003;
-}
-app-home-card-slider mat-card {
-  background-color: var(--de-panel) !important;
-  border-radius: var(--de-radius) !important;
-}
-app-home-card-slider .dot { background-color: var(--de-secondary) !important }
-app-home-card-slider .dot.active { background-color: var(--de-link) !important }
-app-home .grid .mat-elevation-z4 .bg-color-primary {
-  background-color: var(--de-high);
-  background-image: radial-gradient(ellipse at center, color-mix(in srgb, var(--de-accent) 16%, transparent), transparent 72%);
-}
-app-home .grid .mat-elevation-z4.bg-sky-700 > .text-white,
-app-home .grid .mat-elevation-z4 .bg-sky-700 {
-  background-color: var(--de-panel);
-  color: var(--de-text);
-  padding: var(--de-gap);
-  font-weight: 550;
-}
-app-home .grid .mat-elevation-z4 .bg-sky-700 mat-icon { color: var(--de-link) }
-app-home .grid .mat-elevation-z4:is(:hover,:focus-within) {
-  box-shadow: 0 0 0 1px var(--de-link), 0 6px 20px #0004;
-}
-app-home .grid .mat-elevation-z4.bg-sky-700:is(:hover,:focus-within) > .text-white,
-app-home .grid .mat-elevation-z4:is(:hover,:focus-within) .bg-sky-700,
-body :is([role=option],[role=menuitem]):is(:hover,:focus-visible,[aria-selected=true]) {
-  background-color: var(--de-tint);
-  color: var(--de-link);
-}
-body [role=tooltip] { background-color: var(--de-high); padding: 6px 10px; border-radius: 6px }
 body :is(input,textarea)::placeholder { color: var(--de-muted); opacity: 1 }
 body :is(select,textarea,input):not([disabled],[aria-invalid=true]):focus-visible { border-color: var(--de-link) }
 body.mat-app-background {
@@ -66,3 +31,14 @@ body.mat-app-background {
   --mdc-elevated-card-container-shape: var(--de-radius);
   --mdc-outlined-card-container-shape: var(--de-radius);
 }
+body :is(button:not([class]), select, input[type=search]):not(.mat-mdc-form-field *) {
+  min-block-size: calc(28px + var(--de-gap));
+}
+body :is(input,select,textarea):not(.mat-mdc-form-field *):focus-visible,
+body button:not([class]):focus-visible {
+  outline: 2px solid var(--de-link);
+  outline-offset: 2px;
+}
+body :is(table,dialog) { font-variant-numeric: tabular-nums }
+body table th { font-size: .9em; font-weight: 600 }
+body dialog::backdrop { background: rgb(8 12 24 / .48) }

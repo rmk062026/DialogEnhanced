@@ -2,7 +2,7 @@ body :is(.cal-month-view, .cal-week-view, .cal-day-view) {
   background-color: var(--de-panel);
   color: var(--de-text);
   border-color: var(--de-line);
-  border-radius: 12px;
+  border-radius: var(--de-radius);
 }
 body .cal-month-view :is(.cal-days, .cal-cell-row, .cal-day-cell),
 body .cal-week-view :is(.cal-header, .cal-day-headers, .cal-hour-segment, .cal-time-events, .cal-day-column) {
@@ -20,14 +20,14 @@ body .cal-week-view .cal-hour-odd .cal-hour-segment:hover {
 }
 body .cal-month-view .cal-day-cell.cal-today {
   box-shadow: inset 0 0 0 2px var(--de-link);
-  border-radius: 8px;
+  border-radius: min(8px,var(--de-radius));
 }
 body .cal-month-view .cal-in-month .cal-day-number { opacity: 1; color: var(--de-text) }
 body .cal-month-view .cal-today .cal-day-number { color: var(--de-link); font-weight: 700 }
 body .cal-month-view .cal-day-cell .day { color: var(--de-text) }
 body .cal-month-view .cal-day-cell .day.today {
   background-color: var(--de-link);
-  color: var(--de-bg);
+  color: var(--de-bg, white);
 }
 body .cal-month-view .cal-day-cell .day.selected {
   background-color: var(--de-tint);
@@ -43,3 +43,9 @@ body .cal-month-view .cal-open-day-events {
 body .cal-week-view .cal-time-events,
 body .cal-week-view .cal-day-columns { background-color: var(--de-panel) }
 body .cal-tooltip .cal-tooltip-inner { background-color: var(--de-high); color: var(--de-text) }
+body .cal-month-view .cal-header .cal-cell {
+  padding-block: var(--de-gap);
+  font-weight: 600;
+  color: var(--de-muted);
+}
+body .cal-week-view .cal-time { font-variant-numeric: tabular-nums; color: var(--de-muted) }

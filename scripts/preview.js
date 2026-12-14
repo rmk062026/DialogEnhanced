@@ -3,9 +3,9 @@ import { readFile } from 'node:fs/promises';
 
 // Only expose the synthetic preview and its exact source dependencies.
 const files = new Set([
-  '/preview/index.html', '/preview/preview.js',
-  ...['main','panel','preferences','theme','diagnostics'].map(name => '/src/' + name + '.js'),
-  ...['base','calendar','components','material','navigation','panel'].map(name => '/styles/' + name + '.css')
+  '/preview/viewports.html','/preview/index.html', '/preview/preview.js',
+  ...['main','panel','preferences','theme','diagnostics','locale'].map(name => '/src/' + name + '.js'),
+  ...['base','layout','desktop','collapsed','dashboard','menus','messages','records','material','navigation','calendar','components','panel'].map(name => '/styles/' + name + '.css')
 ]);
 createServer(async (req,res) => {
   const path = req.url === '/preview/' ? '/preview/index.html' : req.url;
